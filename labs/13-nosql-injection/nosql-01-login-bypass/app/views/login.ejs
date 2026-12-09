@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in · Meridian</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <aside class="auth-brand-panel">
+      <a class="brand brand-light" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2" />
+            <path d="M6 19.5c4.5-9 9-9 10 0s5.5 9 10 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>Meridian</span>
+      </a>
+
+      <div class="auth-quote">
+        <p class="eyebrow eyebrow-light">The finance operating system</p>
+        <blockquote>
+          “We cut our close from eleven days to two. The team finally trusts the numbers
+          before the board deck goes out.”
+        </blockquote>
+        <div class="quote-author">
+          <span class="author-avatar">JL</span>
+          <div>
+            <strong>Jordan Lee</strong>
+            <span>VP Finance, Northwind</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-badges">
+        <span>SOC 2 Type II</span>
+        <span>ISO 27001</span>
+        <span>GDPR ready</span>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Welcome back</p>
+        <h1>Sign in to Meridian</h1>
+        <p class="auth-lede">Use your work email to access your workspace.</p>
+
+        <% if (error) { %>
+          <div class="alert alert-error" role="alert"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/login" class="auth-form">
+          <label class="field">
+            <span>Work email</span>
+            <input type="email" name="email" autocomplete="username" placeholder="you@company.com" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </label>
+
+          <div class="form-row">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-block">Sign in</button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Demo workspace</strong>
+          <p>
+            Sign in with <code>robin.vance@meridian.io</code> and
+            <code>attacker123</code> to explore the product.
+          </p>
+        </div>
+
+        <p class="auth-foot">New to Meridian? <a href="#">Request access</a></p>
+      </div>
+
+      <p class="auth-legal">Protected by Meridian SSO · © 2026 Meridian Labs, Inc.</p>
+    </main>
+  </div>
+</body>
+</html>

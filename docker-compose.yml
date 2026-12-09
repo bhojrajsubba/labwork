@@ -244,6 +244,47 @@ services:
       - wcd05-net
     restart: unless-stopped
 
+  # ==========================================
+  # Lab 06: NoSQL Injection (Operator Injection — Login Bypass)
+  # Profile: nosql-01
+  # ==========================================
+  nosql01-app:
+    build:
+      context: ./labs/13-nosql-injection/nosql-01-login-bypass/app
+    profiles: ["nosql-01"]
+    ports:
+      - "${HOST_BIND_IP}:${PORT}:3000"
+    env_file:
+      - .env
+    environment:
+      - MODE=${MODE}
+      - APP_PORT=3000
+      - MONGODB_URI=mongodb://nosql01-db:27017/meridian
+      - SECRET_KEY=${SECRET_KEY}
+    depends_on:
+      nosql01-db:
+        condition: service_healthy
+    networks:
+      - nosql01-net
+    restart: unless-stopped
+
+  nosql01-db:
+    image: mongo:7
+    profiles: ["nosql-01"]
+    environment:
+      - MONGO_INITDB_DATABASE=meridian
+    volumes:
+      - nosql01-db-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    networks:
+      - nosql01-net
+    restart: unless-stopped
+
 networks:
   wcd01-net:
     driver: bridge
@@ -255,3 +296,8 @@ networks:
     driver: bridge
   wcd05-net:
     driver: bridge
+  nosql01-net:
+    driver: bridge
+
+volumes:
+  nosql01-db-data:

@@ -1,0 +1,36 @@
+# Standalone Docker Compose for Lab 06 (NoSQL Injection — Login Bypass)
+# Run from this directory: docker compose -f docker-compose.lab.yml up --build
+# Values fall back to local defaults when the root .env is not present.
+
+services:
+  nosql01-app:
+    build:
+      context: ./app
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:${PORT:-8081}:3000"
+    environment:
+      - MODE=${MODE:-vulnerable}
+      - APP_PORT=3000
+      - MONGODB_URI=mongodb://nosql01-db:27017/meridian
+      - SECRET_KEY=${SECRET_KEY:-meridian_lab_secret_change_me}
+    depends_on:
+      nosql01-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  nosql01-db:
+    image: mongo:7
+    environment:
+      - MONGO_INITDB_DATABASE=meridian
+    volumes:
+      - nosql01-db-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  nosql01-db-data:

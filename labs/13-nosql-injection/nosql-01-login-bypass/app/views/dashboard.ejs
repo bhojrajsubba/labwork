@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview · Meridian</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand brand-light sidebar-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2" />
+            <path d="M6 19.5c4.5-9 9-9 10 0s5.5 9 10 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>Meridian</span>
+      </a>
+
+      <div class="workspace-pill">
+        <span class="workspace-avatar">ML</span>
+        <div>
+          <strong>Meridian Labs</strong>
+          <span><%= user.plan %> plan</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Workspace">
+        <span class="side-label">Workspace</span>
+        <a class="side-link is-active" href="/dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="4" width="6" height="6" rx="1.5" />
+            <rect x="14" y="4" width="6" height="6" rx="1.5" />
+            <rect x="4" y="14" width="6" height="6" rx="1.5" />
+            <rect x="14" y="14" width="6" height="6" rx="1.5" />
+          </svg>
+          Overview
+        </a>
+        <a class="side-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 7h14M5 12h14M5 17h9" stroke-linecap="round" />
+          </svg>
+          Transactions
+        </a>
+        <a class="side-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="6" width="18" height="12" rx="2.5" />
+            <path d="M3 10h18" />
+          </svg>
+          Cards
+        </a>
+        <a class="side-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19V5M4 19h16" stroke-linecap="round" />
+            <path d="M8 15l3-4 3 2 4-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Reports
+        </a>
+        <span class="side-label side-label-spaced">Manage</span>
+        <a class="side-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19" stroke-linecap="round" />
+            <path d="M16 5.5a3 3 0 010 5.5M17.5 15c1.8.4 3 1.8 3.4 4" stroke-linecap="round" />
+          </svg>
+          Team
+        </a>
+        <a class="side-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round" />
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <span class="avatar avatar-small"><%= initials(user.name) %></span>
+          <div>
+            <strong><%= user.name %></strong>
+            <span><%= user.role %></span>
+          </div>
+        </div>
+        <a class="logout-link" href="/logout">Sign out</a>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-topbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4 4" stroke-linecap="round" />
+          </svg>
+          <span>Search transactions, vendors, cards…</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="env-badge"><span></span> Production</span>
+          <button class="icon-btn" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 9a6 6 0 1112 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z" stroke-linejoin="round" />
+              <path d="M10 18a2.2 2.2 0 004 0" stroke-linecap="round" />
+            </svg>
+          </button>
+          <span class="avatar"><%= initials(user.name) %></span>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Overview</p>
+            <h1>Good morning, <%= firstName(user.name) %>.</h1>
+            <p class="page-lede">Here's how Meridian Labs is spending this month.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="btn btn-ghost" type="button">Export</button>
+            <button class="btn btn-dark" type="button">New expense</button>
+          </div>
+        </div>
+
+        <section class="stat-grid" aria-label="Key metrics">
+          <article class="stat-card">
+            <span class="stat-label">Monthly spend</span>
+            <strong><%= money(user.stats.monthlySpend) %></strong>
+            <span class="stat-delta stat-delta-up">↑ 12.4% vs last month</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Active cards</span>
+            <strong><%= user.stats.activeCards %></strong>
+            <span class="stat-delta">Across <%= user.stats.teamMembers %> team members</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pending approvals</span>
+            <strong><%= user.stats.pendingApprovals %></strong>
+            <span class="stat-delta stat-delta-warn"><%= user.stats.pendingApprovals ? "Needs review" : "All clear" %></span>
+          </article>
+          <article class="stat-card stat-card-accent">
+            <span class="stat-label">Budget utilization</span>
+            <strong><%= user.stats.budgetUtilization %>%</strong>
+            <div class="progress"><span style="width: <%= user.stats.budgetUtilization %>%"></span></div>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel transactions-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Recent transactions</h2>
+                <p>Latest activity across your workspace.</p>
+              </div>
+              <a href="#" class="panel-link">View all →</a>
+            </div>
+
+            <div class="table-wrap">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th>Vendor</th>
+                    <th>Card</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th class="align-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% transactions.forEach((tx) => { %>
+                    <tr>
+                      <td>
+                        <div class="vendor-cell">
+                          <span class="vendor-mark"><%= tx.vendor[0] %></span>
+                          <div>
+                            <strong><%= tx.vendor %></strong>
+                            <span><%= tx.category %></span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="muted"><%= tx.card %></td>
+                      <td><span class="status status-<%= tx.status.toLowerCase() %>"><%= tx.status %></span></td>
+                      <td class="muted"><%= tx.date %></td>
+                      <td class="align-right amount"><%= money(tx.amount) %></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="side-stack">
+            <section class="panel api-panel">
+              <div class="panel-head panel-head-tight">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-dot"></span> Developer API</p>
+                  <h2>Production key</h2>
+                </div>
+                <span class="status status-cleared">Live</span>
+              </div>
+              <p class="panel-copy">
+                Use this key to sync transactions with your data warehouse.
+                Rotate it regularly and never commit it to source control.
+              </p>
+              <code class="api-key"><%= user.apiKey %></code>
+              <button class="btn btn-ghost btn-block" type="button">Manage API keys</button>
+            </section>
+
+            <% if (user.flag) { %>
+              <section class="panel vault-panel">
+                <div class="vault-head">
+                  <span class="vault-badge">Executive vault</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="10" width="14" height="10" rx="2.5" />
+                    <path d="M8 10V8a4 4 0 018 0v2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h2>Quarter-end close</h2>
+                <p class="panel-copy">
+                  Restricted to the finance leadership team. Exports include the
+                  board reconciliation secret below.
+                </p>
+                <div class="flag"><%= user.flag %></div>
+              </section>
+            <% } else { %>
+              <section class="panel upgrade-panel">
+                <span class="vault-badge">Enterprise</span>
+                <h2>Unlock the executive vault</h2>
+                <p class="panel-copy">
+                  Board-level reconciliations, custom controls, and dedicated support
+                  are available on the Enterprise plan.
+                </p>
+                <a class="btn btn-dark btn-block" href="#pricing">Upgrade plan</a>
+              </section>
+            <% } %>
+          </aside>
+        </div>
+
+        <p class="app-footnote">Meridian Labs · Demo environment · All data is synthetic.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

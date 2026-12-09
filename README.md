@@ -107,12 +107,18 @@ vuln-labs/
 ├── docker-compose.yml      # Root orchestrator using compose profiles
 ├── Makefile                # Lifecycle commands (up, down, test, reset)
 ├── labs/
-│   └── 01-web-cache-deception/
-│       └── wcd-01-path-mapping/
-│           ├── README.md   # Dual-perspective lab guide
-│           ├── exploit.py  # Automated exploit verifier
-│           ├── app/        # Flask backend with MODE switch
-│           ├── cache/      # Nginx proxy with caching rules
-│           └── bot/        # Lightweight victim crawler
+│   ├── 01-web-cache-deception/
+│   │   └── wcd-01-path-mapping/
+│   │       ├── README.md   # Dual-perspective lab guide
+│   │       ├── exploit.py  # Automated exploit verifier
+│   │       ├── app/        # Flask backend with MODE switch
+│   │       ├── cache/      # Nginx proxy with caching rules
+│   │       └── bot/        # Lightweight victim crawler
+│   └── 13-nosql-injection/
+│       └── nosql-01-login-bypass/
+│           ├── README.md   # MongoDB operator-injection walkthrough
+│           ├── exploit.py  # Automated login-bypass verifier
+│           └── app/        # Node.js + Express + MongoDB product app
+└── shared/                 # Shared base templates and helper utilities
 └── shared/                 # Shared base templates and helper utilities
 ```
