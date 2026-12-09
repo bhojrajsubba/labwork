@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Every dollar, finally accounted for</title>
+  <meta name="description" content="Meridian is the spend-management platform for modern finance teams." />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="landing-page">
+  <header class="site-nav">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2" />
+          <path d="M6 19.5c4.5-9 9-9 10 0s5.5 9 10 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>Meridian</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#features">Solutions</a>
+      <a href="#customers">Customers</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav-actions">
+      <% if (loggedIn) { %>
+        <a class="btn btn-dark" href="/dashboard">Open dashboard</a>
+      <% } else { %>
+        <a class="btn btn-ghost" href="/login">Sign in</a>
+        <a class="btn btn-dark" href="/login">Get started</a>
+      <% } %>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="product">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Spend management, reimagined</p>
+        <h1>Every dollar,<br />finally accounted for.</h1>
+        <p class="hero-lede">
+          Meridian gives finance teams one place to track spend, approve expenses,
+          and close the books — without the spreadsheet archaeology.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-dark btn-lg" href="/login">Start free</a>
+          <a class="btn btn-ghost btn-lg" href="#pricing">Book a demo</a>
+        </div>
+        <p class="hero-meta">No credit card required · SOC 2 Type II · Live in 14 days</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="preview-window">
+          <div class="preview-bar">
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+            <span class="preview-title">meridian.app / overview</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-heading">
+              <div>
+                <span class="preview-kicker">December spend</span>
+                <strong>$184,320.55</strong>
+              </div>
+              <span class="preview-chip">On track</span>
+            </div>
+            <div class="preview-grid">
+              <div class="preview-card">
+                <span>Active cards</span>
+                <strong>42</strong>
+              </div>
+              <div class="preview-card">
+                <span>Pending</span>
+                <strong>7</strong>
+              </div>
+              <div class="preview-card">
+                <span>Budget used</span>
+                <strong>68%</strong>
+              </div>
+            </div>
+            <div class="preview-chart">
+              <span style="height: 28%"></span>
+              <span style="height: 44%"></span>
+              <span style="height: 38%"></span>
+              <span style="height: 61%"></span>
+              <span style="height: 54%"></span>
+              <span style="height: 78%"></span>
+              <span class="is-active" style="height: 92%"></span>
+              <span style="height: 70%"></span>
+              <span style="height: 81%"></span>
+              <span style="height: 64%"></span>
+            </div>
+            <div class="preview-rows">
+              <div class="preview-row">
+                <span class="preview-vendor">AWS</span>
+                <span class="preview-tag">Cloud</span>
+                <span class="preview-amount">−$12,480.00</span>
+              </div>
+              <div class="preview-row">
+                <span class="preview-vendor">Stripe</span>
+                <span class="preview-tag">Payments</span>
+                <span class="preview-amount">−$3,480.50</span>
+              </div>
+              <div class="preview-row">
+                <span class="preview-vendor">Delta</span>
+                <span class="preview-tag pending">Pending</span>
+                <span class="preview-amount">−$2,145.80</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-orbit visual-orbit-one"></div>
+        <div class="visual-orbit visual-orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="logo-strip" id="customers" aria-label="Trusted by">
+      <span>Trusted by finance teams at</span>
+      <div class="logo-row">
+        <span class="logo-wordmark">Northwind</span>
+        <span class="logo-wordmark">Summit</span>
+        <span class="logo-wordmark">Lattice Labs</span>
+        <span class="logo-wordmark">Orbit</span>
+        <span class="logo-wordmark">Kite</span>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Built for finance teams</p>
+        <h2>Less chasing. More closing.</h2>
+        <p class="section-lede">
+          Every card swipe, invoice, and reimbursement lands in one clean ledger —
+          with the controls your auditors actually ask for.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19V5M4 19h16" stroke-linecap="round" />
+              <path d="M8 15l3-4 3 2 4-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h3>Real-time spend visibility</h3>
+          <p>Watch every card, vendor, and subscription update the ledger the moment a transaction clears.</p>
+          <span class="feature-link">Explore reporting →</span>
+        </article>
+
+        <article class="feature-card feature-card-dark">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 12l4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h3>Approvals that don't stall</h3>
+          <p>Policy-aware approval chains route requests to the right owner, with Slack and email nudges built in.</p>
+          <span class="feature-link">See workflows →</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M8 9h8M8 13h8M8 17h5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h3>Close the books faster</h3>
+          <p>Reconcile in hours, not weeks. Export audit-ready journals straight into NetSuite, Xero, or QuickBooks.</p>
+          <span class="feature-link">See integrations →</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="metrics-band">
+      <div class="metric">
+        <strong>68%</strong>
+        <span>less time on month-end close</span>
+      </div>
+      <div class="metric">
+        <strong>4.2×</strong>
+        <span>faster expense approvals</span>
+      </div>
+      <div class="metric">
+        <strong>$1.8M</strong>
+        <span>average annual savings</span>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Simple pricing</p>
+        <h2>Start small. Scale when you're ready.</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Starter</h3>
+          <p class="price">$0<span>/ month</span></p>
+          <p class="price-copy">For individuals getting a handle on subscriptions.</p>
+          <ul>
+            <li>1 card</li>
+            <li>Basic spend reports</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="/login">Get started</a>
+        </article>
+
+        <article class="price-card price-card-featured">
+          <span class="price-badge">Most popular</span>
+          <h3>Growth</h3>
+          <p class="price">$49<span>/ user / month</span></p>
+          <p class="price-copy">For teams that need policy, approvals, and real-time budgets.</p>
+          <ul>
+            <li>Unlimited cards</li>
+            <li>Approval workflows</li>
+            <li>Accounting integrations</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-dark btn-block" href="/login">Start free trial</a>
+        </article>
+
+        <article class="price-card">
+          <h3>Enterprise</h3>
+          <p class="price">Custom</p>
+          <p class="price-copy">For finance orgs with complex entities and audit requirements.</p>
+          <ul>
+            <li>SSO &amp; SCIM</li>
+            <li>Custom controls</li>
+            <li>Dedicated CSM</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#customers">Talk to sales</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <p class="eyebrow eyebrow-light">Ready when you are</p>
+        <h2>Give every dollar a destination.</h2>
+        <p>Set up your Meridian workspace in minutes. No card required.</p>
+      </div>
+      <a class="btn btn-light btn-lg" href="/login">Create your workspace</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2" />
+            <path d="M6 19.5c4.5-9 9-9 10 0s5.5 9 10 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>Meridian</span>
+      </a>
+      <p>Spend management for teams that would rather be closing.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <span>Product</span>
+        <a href="#product">Overview</a>
+        <a href="#features">Controls</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <span>Company</span>
+        <a href="#customers">Customers</a>
+        <a href="#customers">Careers</a>
+        <a href="#customers">Security</a>
+      </div>
+      <div>
+        <span>Legal</span>
+        <a href="#customers">Privacy</a>
+        <a href="#customers">Terms</a>
+        <a href="#customers">DPA</a>
+      </div>
+    </div>
+    <p class="footer-note">© 2026 Meridian Labs, Inc. This is a synthetic lab environment.</p>
+  </footer>
+</body>
+</html>

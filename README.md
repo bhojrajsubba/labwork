@@ -96,6 +96,7 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 | **11** | **SSRF** | `ssrf-01-internal-admin-bypass` | Python Flask + Internal Admin | 🗓️ Planned |
 | **12** | **XXE Injection** | `xxe-01-file-retrieval` | PHP 8 / Java Spring | 🗓️ Planned |
 | **13** | **NoSQL Injection** | `nosql-01-login-bypass` | Node.js Express + MongoDB | ✅ Complete |
+| | | `nosql-02-reset-token-oracle` | Node.js Express + MongoDB | ✅ Complete |
 | **14** | **API Security** | `api-01-mass-assignment` | Node.js Express + Swagger | 🗓️ Planned |
 
 ---
@@ -115,10 +116,13 @@ vuln-labs/
 │   │       ├── cache/      # Nginx proxy with caching rules
 │   │       └── bot/        # Lightweight victim crawler
 │   └── 13-nosql-injection/
-│       └── nosql-01-login-bypass/
-│           ├── README.md   # MongoDB operator-injection walkthrough
-│           ├── exploit.py  # Automated login-bypass verifier
+│       ├── nosql-01-login-bypass/
+│       │   ├── README.md   # MongoDB operator-injection walkthrough
+│       │   ├── exploit.py  # Automated login-bypass verifier
+│       │   └── app/        # Node.js + Express + MongoDB product app
+│       └── nosql-02-reset-token-oracle/
+│           ├── README.md   # Blind regex token-oracle walkthrough
+│           ├── exploit.py  # Automated token-extraction verifier
 │           └── app/        # Node.js + Express + MongoDB product app
-└── shared/                 # Shared base templates and helper utilities
 └── shared/                 # Shared base templates and helper utilities
 ```

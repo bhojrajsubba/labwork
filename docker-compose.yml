@@ -285,6 +285,47 @@ services:
       - nosql01-net
     restart: unless-stopped
 
+  # ==========================================
+  # Lab 07: NoSQL Injection (Password Reset Token Oracle)
+  # Profile: nosql-02
+  # ==========================================
+  nosql02-app:
+    build:
+      context: ./labs/13-nosql-injection/nosql-02-reset-token-oracle/app
+    profiles: ["nosql-02"]
+    ports:
+      - "${HOST_BIND_IP}:${PORT}:3000"
+    env_file:
+      - .env
+    environment:
+      - MODE=${MODE}
+      - APP_PORT=3000
+      - MONGODB_URI=mongodb://nosql02-db:27017/meridian
+      - SECRET_KEY=${SECRET_KEY}
+    depends_on:
+      nosql02-db:
+        condition: service_healthy
+    networks:
+      - nosql02-net
+    restart: unless-stopped
+
+  nosql02-db:
+    image: mongo:7
+    profiles: ["nosql-02"]
+    environment:
+      - MONGO_INITDB_DATABASE=meridian
+    volumes:
+      - nosql02-db-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    networks:
+      - nosql02-net
+    restart: unless-stopped
+
 networks:
   wcd01-net:
     driver: bridge
@@ -298,6 +339,9 @@ networks:
     driver: bridge
   nosql01-net:
     driver: bridge
+  nosql02-net:
+    driver: bridge
 
 volumes:
   nosql01-db-data:
+  nosql02-db-data:
