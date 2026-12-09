@@ -139,7 +139,7 @@ python labs/01-web-cache-deception/wcd-02-delimiter/exploit.py --url http://127.
 ### 4. Switch to Secure Mode
 In [.env](file:///c:/Users/DK/Documents/dk/labwork/.env) set:
 ```ini
-WCD02_MODE=secure
+MODE=secure
 ```
 Restart and test the fix:
 ```bash

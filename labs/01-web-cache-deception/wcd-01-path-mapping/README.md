@@ -65,7 +65,7 @@ Notice that requests with static extensions are routed through the caching engin
 Visit `/profile` in your browser while logged in as `attacker` (`attacker123`).
 Now append a dummy static extension:
 ```
-http://localhost:8080/profile/test.css
+http://localhost:8081/profile/test.css
 ```
 Notice that the page still renders your profile! The backend ignores the extra path segment.
 
@@ -83,7 +83,7 @@ The victim bot (logged in as `victim`) visits that link.
 ### Step 4: Exfiltrate the Data
 Open a private/incognito window (or use `curl` without cookies):
 ```bash
-curl -i http://localhost:8080/profile/stealer_1337.css
+curl -i http://localhost:8081/profile/stealer_1337.css
 ```
 You will receive:
 - `X-Cache-Status: HIT`
@@ -133,7 +133,7 @@ docker compose --profile wcd-01 up --build -d
 # Or using Makefile:
 make up LAB=wcd-01
 ```
-Open your browser at `http://localhost:8080`.
+Open your browser at `http://localhost:8081`.
 
 ### 2. Run the Automated Exploit Verification
 ```bash
@@ -143,7 +143,7 @@ python labs/01-web-cache-deception/wcd-01-path-mapping/exploit.py
 ### 3. Switch to Secure Mode
 In `.env` set:
 ```ini
-WCD_MODE=secure
+MODE=secure
 ```
 Rebuild and restart:
 ```bash

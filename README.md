@@ -25,7 +25,7 @@ docker compose --profile wcd-01 up --build -d
 # Or with Make:
 make up LAB=wcd-01
 ```
-Access the application in your browser at `http://localhost:8080`.
+Access the application in your browser at `http://localhost:8081`.
 
 ### 2. Verify with the Automated Exploit
 ```bash
@@ -35,7 +35,7 @@ python labs/01-web-cache-deception/wcd-01-path-mapping/exploit.py
 ### 3. Switch to Secure Mode (Test the Fix)
 Edit `.env`:
 ```ini
-WCD_MODE=secure
+MODE=secure
 ```
 Restart the lab:
 ```bash
@@ -78,6 +78,9 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 |---|---|---|---|---|
 | **01** | **Web Cache Deception** | `wcd-01-path-mapping` | Nginx + Flask + Bot | ✅ Complete |
 | | | `wcd-02-delimiter` | Nginx + Flask + Bot | ✅ Complete |
+| | | `wcd-03-path-traversal-delimiter` | Nginx + Flask + Bot | ✅ Complete |
+| | | `wcd-04-cloudflare-normalization` | Nginx + Flask + Cloudflare | ✅ Complete |
+| | | `wcd-05-rails-format-delimiter` | Nginx + Rails + Cloudflare | ✅ Complete |
 | **02** | **SQL Injection** | `sqli-01-login-bypass` | PHP 8 + MySQL | 🗓️ Planned |
 | | | `sqli-02-union-extraction` | PHP 8 + MySQL | 🗓️ Planned |
 | | | `sqli-03-blind-time-based` | Python FastAPI + Postgres | 🗓️ Planned |
@@ -92,7 +95,7 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 | **10** | **Race Conditions** | `race-01-limit-overrun` | Python Flask + Postgres | 🗓️ Planned |
 | **11** | **SSRF** | `ssrf-01-internal-admin-bypass` | Python Flask + Internal Admin | 🗓️ Planned |
 | **12** | **XXE Injection** | `xxe-01-file-retrieval` | PHP 8 / Java Spring | 🗓️ Planned |
-| **13** | **NoSQL Injection** | `nosql-01-operator-injection` | Node.js Express + MongoDB | 🗓️ Planned |
+| **13** | **NoSQL Injection** | `nosql-01-login-bypass` | Node.js Express + MongoDB | ✅ Complete |
 | **14** | **API Security** | `api-01-mass-assignment` | Node.js Express + Swagger | 🗓️ Planned |
 
 ---
