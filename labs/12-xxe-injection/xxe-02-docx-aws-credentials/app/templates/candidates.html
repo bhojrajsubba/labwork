@@ -1,0 +1,139 @@
+{% extends "app_base.html" %}
+{% block title %}Candidates · HireFlow{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Candidates</p>
+    <h1>Your candidate pipeline</h1>
+    <p class="page-lede">Upload DOCX resumes, review the screening signal, and keep every candidate moving.</p>
+  </div>
+  <div class="heading-actions">
+    <span class="count-chip">{{ total_candidates }} candidate{{ '' if total_candidates == 1 else 's' }}</span>
+  </div>
+</div>
+
+<section class="panel upload-panel">
+  <div class="panel-head">
+    <div>
+      <h2>Add resumes</h2>
+      <p>Upload one DOCX at a time. Screening starts automatically.</p>
+    </div>
+    <span class="mini-badge">DOCX · max 8 MB</span>
+  </div>
+
+  <form id="resume-form" class="upload-form" method="post" action="/api/candidates" enctype="multipart/form-data">
+    <div class="upload-grid">
+      <label class="field field-select">
+        <span>Role</span>
+        <select name="role">
+          {% for role in role_options %}
+            <option value="{{ role }}" {% if role == 'Senior Product Designer' %}selected{% endif %}>{{ role }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <div class="dropzone" id="dropzone">
+        <input class="file-input" id="resume-input" name="resume" type="file"
+               accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        <div class="dropzone-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 15v3.5A2.5 2.5 0 006.5 21h11a2.5 2.5 0 002.5-2.5V15" stroke-linecap="round" />
+          </svg>
+        </div>
+        <strong>Drop a resume here, or choose a file</strong>
+        <p>DOCX only. Text is extracted in memory for keyword matching and never displayed.</p>
+        <label class="btn btn-ghost" for="resume-input">Choose file</label>
+        <span class="selected-file" id="selected-file">No file selected yet.</span>
+      </div>
+    </div>
+
+    <div class="upload-actions">
+      <p class="upload-hint">
+        <span class="lock-dot"></span>
+        Candidate documents are private to the workspace.
+      </p>
+      <button class="btn btn-primary" id="upload-button" type="submit">Upload and screen</button>
+    </div>
+
+    <div id="upload-status" class="alert upload-status" role="status" hidden></div>
+  </form>
+</section>
+
+<section class="panel table-panel">
+  <div class="table-head">
+    <div class="filter-tabs" aria-label="Filter by stage">
+      <a class="filter-tab {% if not stage_filter %}is-active{% endif %}" href="/app/candidates">All</a>
+      {% for stage in ['Applied', 'Screening', 'Interview', 'Offer'] %}
+        <a class="filter-tab {% if stage_filter == stage %}is-active{% endif %}"
+           href="/app/candidates?stage={{ stage }}">{{ stage }}</a>
+      {% endfor %}
+    </div>
+    <span class="table-note">Sorted by newest first</span>
+  </div>
+
+  {% if candidates %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Role</th>
+            <th>Stage</th>
+            <th>Screening</th>
+            <th>Match</th>
+            <th>Source</th>
+            <th>Uploaded</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for candidate in candidates %}
+            <tr>
+              <td>
+                <a class="candidate-cell" href="/app/candidates/{{ candidate.id }}">
+                  <span class="avatar avatar-sm avatar-{{ loop.index }}">{{ initials(candidate.name) }}</span>
+                  <div>
+                    <strong>{{ candidate.name }}</strong>
+                    <span>{{ candidate.filename }}</span>
+                  </div>
+                </a>
+              </td>
+              <td><span class="role-cell">{{ candidate.role }}</span></td>
+              <td><span class="stage-pill stage-{{ candidate.stage|lower }}">{{ candidate.stage }}</span></td>
+              <td>
+                <span class="status-pill status-{{ status_class(candidate.status) }}">
+                  <i></i>{{ candidate.status|capitalize }}
+                </span>
+              </td>
+              <td>
+                {% if candidate.status == 'indexed' %}
+                  <div class="match-cell">
+                    <strong>{{ candidate.match }}%</strong>
+                    <span class="match-bar"><i style="width: {{ candidate.match }}%"></i></span>
+                  </div>
+                {% else %}
+                  <span class="muted">—</span>
+                {% endif %}
+              </td>
+              <td><span class="source-cell">{{ candidate.source }}</span></td>
+              <td><span class="date-cell">{{ candidate.uploaded_at }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2M16 5.5a3 3 0 010 5.8M17.5 14.8c2 .6 3.2 2.3 3.7 5.2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <h3>No candidates in this stage</h3>
+      <p>Try a different filter, or upload a resume above.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

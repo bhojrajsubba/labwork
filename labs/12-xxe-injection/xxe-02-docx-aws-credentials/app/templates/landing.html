@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireFlow — Structured hiring, without the busywork</title>
+  <meta name="description" content="HireFlow is the applicant tracking system for small talent teams that want a calmer, more deliberate hiring process." />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="landing-page">
+  <header class="site-nav">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="4" width="8" height="24" rx="4" fill="currentColor" />
+          <rect x="20" y="4" width="8" height="24" rx="4" fill="currentColor" opacity="0.55" />
+          <path d="M12 16h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>HireFlow</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="/login">Sign in</a>
+      <a class="btn btn-primary" href="{{ '/app' if logged_in else '/login' }}">Open the demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> The calm ATS</p>
+        <h1>Hire<br />deliberately.</h1>
+        <p class="hero-lede">
+          HireFlow turns a messy pile of resumes into a clear, shared pipeline.
+          Screen with your own criteria, keep candidate data private, and give
+          every applicant a real answer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="{{ '/app' if logged_in else '/login' }}">
+            {{ 'Open your workspace' if logged_in else 'Start a free trial' }}
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+        </div>
+        <p class="hero-meta">No credit card. 14-day trial. Set up in an afternoon.</p>
+
+        <div class="hero-proof">
+          <div class="proof-avatars">
+            <span class="avatar avatar-xs avatar-a">MC</span>
+            <span class="avatar avatar-xs avatar-b">JR</span>
+            <span class="avatar avatar-xs avatar-c">SM</span>
+            <span class="avatar avatar-xs avatar-d">+8</span>
+          </div>
+          <p>Trusted by talent teams at 240+ growth-stage companies.</p>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="product-window">
+          <div class="window-bar">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="window-url">app.hireflow.io/pipeline</span>
+            <span class="window-user">NT</span>
+          </div>
+
+          <div class="window-body">
+            <div class="window-side">
+              <div class="window-logo"></div>
+              <span class="window-nav is-active"></span>
+              <span class="window-nav"></span>
+              <span class="window-nav"></span>
+              <span class="window-nav"></span>
+              <div class="window-side-spacer"></div>
+              <span class="window-nav short"></span>
+            </div>
+
+            <div class="window-main">
+              <div class="window-head">
+                <div>
+                  <span class="window-kicker">Pipeline</span>
+                  <strong>Senior Product Designer</strong>
+                </div>
+                <span class="window-pill">48 candidates</span>
+              </div>
+
+              <div class="mini-board">
+                <div class="mini-column">
+                  <div class="mini-column-head"><span>Applied</span><b>18</b></div>
+                  <div class="mini-card">
+                    <span class="mini-avatar mini-avatar-1">AW</span>
+                    <div><strong>Avery Walker</strong><span>Figma · systems</span></div>
+                    <em>92</em>
+                  </div>
+                  <div class="mini-card">
+                    <span class="mini-avatar mini-avatar-2">RK</span>
+                    <div><strong>Ravi Kapoor</strong><span>B2B SaaS</span></div>
+                    <em>86</em>
+                  </div>
+                  <div class="mini-card ghost"></div>
+                </div>
+
+                <div class="mini-column">
+                  <div class="mini-column-head"><span>Screening</span><b>11</b></div>
+                  <div class="mini-card">
+                    <span class="mini-avatar mini-avatar-3">MB</span>
+                    <div><strong>Marcus Bell</strong><span>Research</span></div>
+                    <em>81</em>
+                  </div>
+                  <div class="mini-card ghost short"></div>
+                </div>
+
+                <div class="mini-column">
+                  <div class="mini-column-head"><span>Interview</span><b>6</b></div>
+                  <div class="mini-card">
+                    <span class="mini-avatar mini-avatar-4">PN</span>
+                    <div><strong>Priya Nair</strong><span>Panel · today</span></div>
+                    <em>88</em>
+                  </div>
+                </div>
+              </div>
+
+              <div class="window-foot">
+                <span class="window-tag">Private keyword matching</span>
+                <span class="window-tag">Scorecards</span>
+                <span class="window-tag">GDPR ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-top">
+          <span class="float-icon float-icon-green">✓</span>
+          <div>
+            <strong>Screening complete</strong>
+            <span>12 resumes matched</span>
+          </div>
+        </div>
+
+        <div class="float-card float-card-bottom">
+          <span class="float-icon float-icon-blue">↗</span>
+          <div>
+            <strong>Time to hire</strong>
+            <span>Down 31% this quarter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logo-strip" aria-label="Customers">
+      <span>Northwind</span>
+      <span>Lumen Health</span>
+      <span>Arc Studio</span>
+      <span>Fieldwork</span>
+      <span>Kite &amp; Co.</span>
+      <span>Pine Labs</span>
+    </section>
+
+    <section class="feature-section" id="product">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Everything in one place</p>
+        <h2>A calmer hiring process,<br />from application to offer.</h2>
+        <p>
+          Stop stitching together spreadsheets, inboxes, and shared drives.
+          HireFlow gives your team one place to review, discuss, and decide.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-card-large">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 5.5h16M4 12h10M4 18.5h13" stroke-linecap="round" />
+              <circle cx="18.5" cy="12" r="2.5" />
+              <circle cx="20" cy="18.5" r="2" />
+            </svg>
+          </div>
+          <h3>Structured screening</h3>
+          <p>
+            Turn your rubric into a repeatable review. Every candidate gets the
+            same criteria, the same scorecard, and a fair shot.
+          </p>
+          <div class="feature-demo">
+            <div class="demo-row">
+              <span class="demo-avatar">AW</span>
+              <div><strong>Avery Walker</strong><span>Senior Product Designer</span></div>
+              <span class="demo-score">92</span>
+            </div>
+            <div class="demo-bar"><i style="width: 92%"></i></div>
+            <div class="demo-tags"><span>Figma</span><span>Systems</span><span>B2B</span></div>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="4" width="16" height="16" rx="4" />
+              <path d="M8 9h8M8 12.5h5M8 16h7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Private by design</h3>
+          <p>
+            Resume text is processed in memory for keyword matching and never
+            shown in the pipeline. Your team sees signal, not raw documents.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="8" r="3" />
+              <circle cx="17" cy="10" r="2.4" />
+              <path d="M3.5 19.5c.8-3.4 2.9-5.2 5.5-5.2s4.7 1.8 5.5 5.2M14.5 15.2c2.2.2 3.7 1.6 4.3 4.3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Collaborative decisions</h3>
+          <p>
+            Leave a note, tag a teammate, and compare scorecards in one thread.
+            No more "reply-all" hiring committees.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> How it works</p>
+        <h2>Three steps to a better hire.</h2>
+        <p>
+          HireFlow is opinionated on purpose. A small number of clear stages
+          beats a maze of custom statuses nobody updates.
+        </p>
+        <a class="text-link" href="{{ '/app' if logged_in else '/login' }}">See it in the demo <span>→</span></a>
+      </div>
+
+      <ol class="how-steps">
+        <li>
+          <span class="step-number">01</span>
+          <div>
+            <h3>Upload the resume pile</h3>
+            <p>Drop in DOCX resumes. HireFlow extracts the signal and files each candidate in the right role.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">02</span>
+          <div>
+            <h3>Screen against your rubric</h3>
+            <p>Keyword matching and structured scorecards help your team focus on the candidates who fit.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">03</span>
+          <div>
+            <h3>Move with confidence</h3>
+            <p>Schedule interviews, collect feedback, and send a decision — all from one candidate record.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="security-band" id="security">
+      <div class="security-copy">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Candidate trust</p>
+        <h2>Their data deserves<br />a short leash.</h2>
+        <p>
+          Hiring data is personal. HireFlow keeps the blast radius small with
+          private processing, role-based access, and retention controls your
+          team can actually understand.
+        </p>
+      </div>
+      <div class="security-grid">
+        <div class="security-card">
+          <strong>Private keyword matching</strong>
+          <span>Resume text is used for screening and discarded — never displayed in the product.</span>
+        </div>
+        <div class="security-card">
+          <strong>Least-privilege access</strong>
+          <span>Recruiters see the pipeline. Admins manage the workspace. Nothing is shared by default.</span>
+        </div>
+        <div class="security-card">
+          <strong>Retention you control</strong>
+          <span>Set a retention window, export on request, and delete a candidate record in one action.</span>
+        </div>
+        <div class="security-card">
+          <strong>Audit-ready by default</strong>
+          <span>Every stage change, note, and scorecard edit is recorded in the workspace audit log.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+      <div class="section-head section-head-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Simple pricing</p>
+        <h2>Start small. Grow when<br />the team does.</h2>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="price-label">Starter</span>
+          <h3>$0<span>/mo</span></h3>
+          <p>For a founder doing their first hires.</p>
+          <ul>
+            <li>1 open role</li>
+            <li>Unlimited candidates</li>
+            <li>Private keyword matching</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="/login">Start free</a>
+        </article>
+        <article class="price-card is-featured">
+          <span class="price-badge">Most popular</span>
+          <span class="price-label">Growth</span>
+          <h3>$49<span>/mo</span></h3>
+          <p>For a talent team finding its rhythm.</p>
+          <ul>
+            <li>Unlimited open roles</li>
+            <li>Scorecards and notes</li>
+            <li>Interview scheduling</li>
+            <li>Audit log and retention controls</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="/login">Start free trial</a>
+        </article>
+        <article class="price-card">
+          <span class="price-label">Scale</span>
+          <h3>Let's talk</h3>
+          <p>For companies hiring across many teams.</p>
+          <ul>
+            <li>SSO and SCIM</li>
+            <li>Custom retention policies</li>
+            <li>Dedicated support</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="/login">Contact sales</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Ready when you are</p>
+        <h2>Make your next hire<br />a little more human.</h2>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light btn-lg" href="{{ '/app' if logged_in else '/login' }}">
+          {{ 'Open your workspace' if logged_in else 'Start a free trial' }}
+        </a>
+        <span>Set up in an afternoon. Cancel anytime.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="4" width="8" height="24" rx="4" fill="currentColor" />
+          <rect x="20" y="4" width="8" height="24" rx="4" fill="currentColor" opacity="0.55" />
+          <path d="M12 16h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>HireFlow</span>
+    </a>
+    <p>© 2026 HireFlow, Inc. A fictional product built for a security lab.</p>
+    <div class="footer-links">
+      <a href="#product">Product</a>
+      <a href="#security">Security</a>
+      <a href="/login">Sign in</a>
+    </div>
+  </footer>
+</body>
+</html>

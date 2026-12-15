@@ -1,0 +1,200 @@
+{% extends "app_base.html" %}
+{% block title %}Settings · HireFlow{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Settings</p>
+    <h1>Workspace settings</h1>
+    <p class="page-lede">Manage the Northstar Talent workspace, document processing, and access.</p>
+  </div>
+  <div class="heading-actions">
+    <button class="btn btn-ghost" type="button">View audit log</button>
+    <button class="btn btn-primary" type="button">Save changes</button>
+  </div>
+</div>
+
+<div class="settings-layout">
+  <div class="settings-main">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Workspace profile</h2>
+          <p>How HireFlow identifies your team.</p>
+        </div>
+        <span class="status-pill status-indexed"><i></i>Active</span>
+      </div>
+
+      <div class="settings-form">
+        <label class="field">
+          <span>Workspace name</span>
+          <input type="text" value="{{ workspace_name }}" />
+        </label>
+        <label class="field">
+          <span>Primary hiring contact</span>
+          <input type="email" value="{{ current_user.email }}" />
+        </label>
+        <label class="field">
+          <span>Default timezone</span>
+          <select>
+            <option>America/New_York (Eastern)</option>
+            <option>America/Chicago (Central)</option>
+            <option>America/Los_Angeles (Pacific)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Candidate data region</span>
+          <select>
+            <option>US East (N. Virginia)</option>
+            <option>US West (Oregon)</option>
+            <option>EU (Ireland)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Document processing</h2>
+          <p>Controls for the DOCX resume importer.</p>
+        </div>
+        <span class="mini-badge">{{ importer_name }} {{ importer_version }}</span>
+      </div>
+
+      <div class="settings-rows">
+        <div class="setting-row">
+          <div>
+            <strong>Accepted resume format</strong>
+            <p>PDF and legacy .doc uploads are rejected with a product error.</p>
+          </div>
+          <span class="setting-value">DOCX only</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Maximum upload size</strong>
+            <p>Applies before the document enters the screening queue.</p>
+          </div>
+          <span class="setting-value">8 MB</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Resume text visibility</strong>
+            <p>Extracted text is used for keyword matching and discarded after screening.</p>
+          </div>
+          <span class="setting-value setting-value-locked">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="5" y="10" width="14" height="10" rx="3" />
+              <path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" stroke-linecap="round" />
+            </svg>
+            Never displayed
+          </span>
+        </div>
+
+        <div class="setting-row setting-row-highlight">
+          <div>
+            <strong>Legacy Word template compatibility</strong>
+            <p>
+              Older resumes can carry legacy XML declarations and remote style
+              definitions. When this compatibility layer is on, the importer
+              loads those definitions while reading the document so the resume
+              keeps its layout metadata.
+            </p>
+          </div>
+          <span class="setting-value {{ 'is-on' if lab_mode == 'vulnerable' else 'is-off' }}">
+            <span class="toggle {{ 'is-on' if lab_mode == 'vulnerable' else '' }}"><i></i></span>
+            {{ 'Enabled' if lab_mode == 'vulnerable' else 'Blocked' }}
+          </span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Importer runtime</strong>
+            <p>The DOCX package is validated for size, paths, macros, and external relationships before XML parsing.</p>
+          </div>
+          <span class="setting-value">{{ 'Defused XML' if lab_mode == 'secure' else 'lxml + libxml2' }}</span>
+        </div>
+      </div>
+
+      <div class="settings-note">
+        <span class="settings-note-icon">i</span>
+        <p>
+          HireFlow only extracts the keyword metadata shown in the pipeline.
+          The original resume text never leaves the screening worker.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Security &amp; retention</h2>
+          <p>Workspace-level data controls.</p>
+        </div>
+      </div>
+      <div class="settings-rows">
+        <div class="setting-row">
+          <div>
+            <strong>Single sign-on</strong>
+            <p>Require SAML SSO for all workspace members.</p>
+          </div>
+          <span class="setting-value"><span class="toggle"><i></i></span>Optional</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Audit log retention</strong>
+            <p>Stage changes, notes, and scorecard edits are retained for compliance.</p>
+          </div>
+          <span class="setting-value">12 months</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Candidate record retention</strong>
+            <p>Automatically delete candidate records after the retention window.</p>
+          </div>
+          <span class="setting-value">18 months</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="settings-side">
+    <section class="panel side-summary">
+      <span class="side-summary-label">Workspace</span>
+      <h2>{{ workspace_name }}</h2>
+      <p>Growth plan · 12 seats</p>
+      <div class="side-summary-stats">
+        <div><strong>4</strong><span>Open roles</span></div>
+        <div><strong>{{ current_user.role.split(' ')[0] }}</strong><span>Your role</span></div>
+      </div>
+      <a class="btn btn-ghost btn-block" href="/app">Back to overview</a>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Team access</h2>
+          <p>3 members</p>
+        </div>
+      </div>
+      <div class="team-list">
+        <div class="team-item">
+          <span class="avatar avatar-xs avatar-1">MC</span>
+          <div><strong>Maya Chen</strong><span>Admin</span></div>
+        </div>
+        <div class="team-item">
+          <span class="avatar avatar-xs avatar-2">JR</span>
+          <div><strong>Jonah Reed</strong><span>Hiring manager</span></div>
+        </div>
+        <div class="team-item">
+          <span class="avatar avatar-xs avatar-3">SM</span>
+          <div><strong>Sofia Marin</strong><span>Recruiter</span></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block" type="button">Invite teammate</button>
+    </section>
+  </aside>
+</div>
+{% endblock %}

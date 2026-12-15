@@ -95,6 +95,7 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 | **10** | **Race Conditions** | `race-01-limit-overrun` | Python Flask + Postgres | 🗓️ Planned |
 | **11** | **SSRF** | `ssrf-01-internal-admin-bypass` | Python Flask + Internal Admin | 🗓️ Planned |
 | **12** | **XXE Injection** | `xxe-01-file-retrieval` | Python Flask + lxml + Pillow | ✅ Complete |
+| | | `xxe-02-docx-aws-credentials` | Python Flask + lxml + mock IMDS/S3 + OOB canary | ✅ Complete |
 | **13** | **NoSQL Injection** | `nosql-01-login-bypass` | Node.js Express + MongoDB | ✅ Complete |
 | | | `nosql-02-reset-token-oracle` | Node.js Express + MongoDB | ✅ Complete |
 | **14** | **API Security** | `api-01-mass-assignment` | Node.js Express + Swagger | 🗓️ Planned |
@@ -116,10 +117,17 @@ vuln-labs/
 │   │       ├── cache/      # Nginx proxy with caching rules
 │   │       └── bot/        # Lightweight victim crawler
 │   ├── 12-xxe-injection/
-│   │   └── xxe-01-file-retrieval/
-│   │       ├── README.md   # SVG XXE discovery and remediation walkthrough
-│   │       ├── exploit.py  # Automated file-read verifier
-│   │       └── app/        # Python Flask + lxml branding product app
+│   │   ├── xxe-01-file-retrieval/
+│   │   │   ├── README.md   # SVG XXE discovery and remediation walkthrough
+│   │   │   ├── exploit.py  # Automated file-read verifier
+│   │   │   └── app/        # Python Flask + lxml branding product app
+│   │   └── xxe-02-docx-aws-credentials/
+│   │       ├── README.md   # Blind OOB XXE → IMDS → S3 walkthrough
+│   │       ├── exploit.py  # Automated credential-theft verifier
+│   │       ├── app/        # HireFlow DOCX screening product
+│   │       ├── canary/     # OOB DTD server and leak inbox
+│   │       ├── imds/       # Synthetic 169.254.169.254 service
+│   │       └── s3/         # Synthetic private bucket
 │   └── 13-nosql-injection/
 │       ├── nosql-01-login-bypass/
 │       │   ├── README.md   # MongoDB operator-injection walkthrough

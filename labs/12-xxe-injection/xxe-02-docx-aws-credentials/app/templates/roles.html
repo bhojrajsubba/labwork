@@ -1,0 +1,90 @@
+{% extends "app_base.html" %}
+{% block title %}Roles · HireFlow{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Roles</p>
+    <h1>Open roles</h1>
+    <p class="page-lede">The roles your team is hiring for right now, with a live view of each pipeline.</p>
+  </div>
+  <div class="heading-actions">
+    <button class="btn btn-ghost" type="button">Export report</button>
+    <button class="btn btn-primary" type="button">Create role</button>
+  </div>
+</div>
+
+<div class="role-grid">
+  {% for role in roles %}
+    <article class="panel role-card">
+      <div class="role-card-head">
+        <span class="role-dept">{{ role.department }}</span>
+        <span class="role-type">{{ role.type }}</span>
+      </div>
+      <h2>{{ role.title }}</h2>
+      <p class="role-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 10-13 0c0 5.6 6.5 11 6.5 11z" />
+          <circle cx="12" cy="10" r="2.2" />
+        </svg>
+        {{ role.location }}
+      </p>
+
+      <div class="role-stats">
+        <div><strong>{{ role.applicants }}</strong><span>Applicants</span></div>
+        <div><strong>{{ role_counts.get(role.title, 0) }}</strong><span>In pipeline</span></div>
+        <div><strong>{{ role.stage_split[2] + role.stage_split[3] }}</strong><span>Advanced</span></div>
+      </div>
+
+      <div class="stage-bar" aria-hidden="true">
+        {% for stage in ['applied', 'screening', 'interview', 'offer'] %}
+          <span class="stage-seg stage-seg-{{ stage }}" style="width: {{ role.stage_split[loop.index0] }}%"></span>
+        {% endfor %}
+      </div>
+      <div class="stage-bar-labels">
+        <span><i class="stage-dot stage-dot-applied"></i>Applied</span>
+        <span><i class="stage-dot stage-dot-screening"></i>Screening</span>
+        <span><i class="stage-dot stage-dot-interview"></i>Interview</span>
+        <span><i class="stage-dot stage-dot-offer"></i>Offer</span>
+      </div>
+
+      <div class="role-card-foot">
+        <span class="role-updated">Updated 2 days ago</span>
+        <a class="text-link" href="/app/candidates">View candidates <span>→</span></a>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+
+<section class="panel hiring-plan">
+  <div class="panel-head">
+    <div>
+      <h2>Hiring plan</h2>
+      <p>Target start dates for the current quarter.</p>
+    </div>
+    <span class="mini-badge">Q1 2026</span>
+  </div>
+  <div class="plan-grid">
+    <div class="plan-item">
+      <span class="plan-month">January</span>
+      <strong>Backend Engineer</strong>
+      <span>Offer out · start Feb 2</span>
+    </div>
+    <div class="plan-item">
+      <span class="plan-month">February</span>
+      <strong>Senior Product Designer</strong>
+      <span>Interviewing · start Mar 2</span>
+    </div>
+    <div class="plan-item">
+      <span class="plan-month">March</span>
+      <strong>Customer Success Manager</strong>
+      <span>Screenings · start Apr 1</span>
+    </div>
+    <div class="plan-item is-muted">
+      <span class="plan-month">TBD</span>
+      <strong>Data Analyst</strong>
+      <span>Contract · renewal review</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

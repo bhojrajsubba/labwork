@@ -345,6 +345,78 @@ services:
       - xxe01-net
     restart: unless-stopped
 
+  # ==========================================
+  # Lab 09: Blind OOB XXE (DOCX Resume → IMDS → S3)
+  # Profile: xxe-02
+  # ==========================================
+  xxe02-app:
+    build:
+      context: ./labs/12-xxe-injection/xxe-02-docx-aws-credentials/app
+    profiles: ["xxe-02"]
+    ports:
+      - "${HOST_BIND_IP}:${PORT}:5000"
+    env_file:
+      - .env
+    environment:
+      - MODE=${MODE}
+      - SECRET_KEY=${SECRET_KEY}
+    depends_on:
+      xxe02-canary:
+        condition: service_healthy
+      xxe02-imds:
+        condition: service_healthy
+    networks:
+      - xxe02-net
+      - xxe02-imds-net
+    restart: unless-stopped
+
+  xxe02-canary:
+    build:
+      context: ./labs/12-xxe-injection/xxe-02-docx-aws-credentials/canary
+    profiles: ["xxe-02"]
+    ports:
+      - "127.0.0.1:${CANARY_PORT:-8082}:9000"
+    env_file:
+      - .env
+    environment:
+      - CANARY_INTERNAL_BASE=http://xxe02-canary:9000
+      - DEFAULT_IMDS_BASE=http://169.254.169.254
+    networks:
+      - xxe02-net
+    restart: unless-stopped
+
+  xxe02-s3:
+    build:
+      context: ./labs/12-xxe-injection/xxe-02-docx-aws-credentials/s3
+    profiles: ["xxe-02"]
+    ports:
+      - "127.0.0.1:${S3_PORT:-8083}:9000"
+    env_file:
+      - .env
+    environment:
+      - S3_BUCKET=${S3_BUCKET:-hireflow-resumes}
+      - MOCK_ACCESS_KEY_ID=${MOCK_ACCESS_KEY_ID:-ASIAQ7XK2M9P4R6T8V0W2}
+      - MOCK_SESSION_TOKEN=${MOCK_SESSION_TOKEN:-IQoJb3JpZ2luX2VjEH8aCXVzLWVhc3QtMSJHMEUCIQDx7mK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aG}
+    networks:
+      - xxe02-net
+    restart: unless-stopped
+
+  xxe02-imds:
+    build:
+      context: ./labs/12-xxe-injection/xxe-02-docx-aws-credentials/imds
+    profiles: ["xxe-02"]
+    env_file:
+      - .env
+    environment:
+      - IMDS_ROLE_NAME=${IMDS_ROLE_NAME:-resume-renderer-role}
+      - MOCK_ACCESS_KEY_ID=${MOCK_ACCESS_KEY_ID:-ASIAQ7XK2M9P4R6T8V0W2}
+      - MOCK_SECRET_ACCESS_KEY=${MOCK_SECRET_ACCESS_KEY:-Hf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9}
+      - MOCK_SESSION_TOKEN=${MOCK_SESSION_TOKEN:-IQoJb3JpZ2luX2VjEH8aCXVzLWVhc3QtMSJHMEUCIQDx7mK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aG}
+    networks:
+      xxe02-imds-net:
+        ipv4_address: 169.254.169.254
+    restart: unless-stopped
+
 networks:
   wcd01-net:
     driver: bridge
@@ -362,6 +434,14 @@ networks:
     driver: bridge
   xxe01-net:
     driver: bridge
+  xxe02-net:
+    driver: bridge
+  xxe02-imds-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 169.254.169.0/24
+          gateway: 169.254.169.1
 
 volumes:
   nosql01-db-data:

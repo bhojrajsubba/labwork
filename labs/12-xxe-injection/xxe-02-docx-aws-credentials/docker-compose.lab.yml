@@ -1,0 +1,81 @@
+# Standalone Docker Compose for Lab 09 (Blind OOB XXE via DOCX)
+# Run from this directory: docker compose -f docker-compose.lab.yml up --build
+#
+# Services:
+#   xxe02-app     HireFlow on http://127.0.0.1:8081
+#   xxe02-canary  attacker OOB listener on http://127.0.0.1:8082
+#   xxe02-s3      mock private bucket on http://127.0.0.1:8083
+#   xxe02-imds    synthetic metadata service at 169.254.169.254 (internal only)
+#
+# Values fall back to local defaults when the root .env is not present.
+
+name: labwork-xxe-02
+
+services:
+  xxe02-app:
+    build:
+      context: ./app
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:${PORT:-8081}:5000"
+    environment:
+      - MODE=${MODE:-vulnerable}
+      - SECRET_KEY=${SECRET_KEY:-hireflow_xxe_lab_secret_change_me}
+    depends_on:
+      xxe02-canary:
+        condition: service_healthy
+      xxe02-imds:
+        condition: service_healthy
+    networks:
+      - xxe02-net
+      - xxe02-imds-net
+    restart: unless-stopped
+
+  xxe02-canary:
+    build:
+      context: ./canary
+    ports:
+      - "127.0.0.1:${CANARY_PORT:-8082}:9000"
+    environment:
+      - CANARY_INTERNAL_BASE=http://xxe02-canary:9000
+      - DEFAULT_IMDS_BASE=http://169.254.169.254
+    networks:
+      - xxe02-net
+    restart: unless-stopped
+
+  xxe02-s3:
+    build:
+      context: ./s3
+    ports:
+      - "127.0.0.1:${S3_PORT:-8083}:9000"
+    environment:
+      - S3_BUCKET=${S3_BUCKET:-hireflow-resumes}
+      - MOCK_ACCESS_KEY_ID=${MOCK_ACCESS_KEY_ID:-ASIAQ7XK2M9P4R6T8V0W2}
+      - MOCK_SESSION_TOKEN=${MOCK_SESSION_TOKEN:-IQoJb3JpZ2luX2VjEH8aCXVzLWVhc3QtMSJHMEUCIQDx7mK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aG}
+    networks:
+      - xxe02-net
+    restart: unless-stopped
+
+  xxe02-imds:
+    build:
+      context: ./imds
+    environment:
+      - IMDS_ROLE_NAME=${IMDS_ROLE_NAME:-resume-renderer-role}
+      - MOCK_ACCESS_KEY_ID=${MOCK_ACCESS_KEY_ID:-ASIAQ7XK2M9P4R6T8V0W2}
+      - MOCK_SECRET_ACCESS_KEY=${MOCK_SECRET_ACCESS_KEY:-Hf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9}
+      - MOCK_SESSION_TOKEN=${MOCK_SESSION_TOKEN:-IQoJb3JpZ2luX2VjEH8aCXVzLWVhc3QtMSJHMEUCIQDx7mK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aGH7uK2pR9uHf3kQ9mZ2rT7xW1pL6vN8cB4dY5sJ0aG}
+    networks:
+      xxe02-imds-net:
+        ipv4_address: 169.254.169.254
+    restart: unless-stopped
+
+networks:
+  xxe02-net:
+    driver: bridge
+  xxe02-imds-net:
+    driver: bridge
+    ipam:
+      config:
+        # The mock metadata appliance takes the real link-local IMDS address.
+        # This network is never published to the host.
+        - subnet: 169.254.169.0/24
+          gateway: 169.254.169.1

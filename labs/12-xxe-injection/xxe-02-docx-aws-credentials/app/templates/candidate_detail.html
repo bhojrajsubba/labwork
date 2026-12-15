@@ -1,0 +1,219 @@
+{% extends "app_base.html" %}
+{% block title %}{{ candidate.name }} · HireFlow{% endblock %}
+
+{% block content %}
+{% set processing = candidate.status in ['queued', 'processing'] %}
+<div class="detail-topbar">
+  <a class="back-link" href="/app/candidates">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    All candidates
+  </a>
+  <div class="detail-actions">
+    <button class="btn btn-ghost" type="button">Add note</button>
+    <button class="btn btn-ghost" type="button">Archive</button>
+    <button class="btn btn-primary" type="button">Move to interview</button>
+  </div>
+</div>
+
+<section class="panel profile-panel">
+  <div class="profile-main">
+    <span class="profile-avatar avatar-{{ candidate.id|length }}">{{ initials(candidate.name) }}</span>
+    <div class="profile-copy">
+      <div class="profile-name-row">
+        <h1>{{ candidate.name }}</h1>
+        <span class="stage-pill stage-{{ candidate.stage|lower }}">{{ candidate.stage }}</span>
+      </div>
+      <p>{{ candidate.role }} · {{ candidate.source }}</p>
+      <div class="profile-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3.5" y="5" width="17" height="15" rx="3" />
+            <path d="M8 3.5v3M16 3.5v3M3.5 10h17" stroke-linecap="round" />
+          </svg>
+          Uploaded {{ candidate.uploaded_at }}
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 3.5h8l4 4V20a1.5 1.5 0 01-1.5 1.5h-10A1.5 1.5 0 015 20V5A1.5 1.5 0 016.5 3.5z" />
+            <path d="M14 3.5V8h4" stroke-linecap="round" />
+          </svg>
+          {{ candidate.filename }} · {{ candidate.size_label }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-side">
+    <span
+      class="candidate-status-anchor"
+      data-candidate-status="{{ candidate.status }}"
+      data-candidate-id="{{ candidate.id }}"
+    ></span>
+    <span class="status-pill status-{{ status_class(candidate.status) }} status-lg">
+      <i></i>{{ candidate.status|capitalize }}
+    </span>
+    {% if processing %}
+      <span class="processing-label" data-processing-label>Screening in progress…</span>
+    {% elif candidate.status == 'indexed' %}
+      <span class="processing-label">Screening complete</span>
+    {% else %}
+      <span class="processing-label">Screening needs attention</span>
+    {% endif %}
+  </div>
+</section>
+
+{% if processing %}
+  <div class="alert alert-info processing-banner" role="status">
+    <span class="spinner"></span>
+    We're reading this resume and matching it against your rubric. This page will refresh automatically.
+  </div>
+{% elif candidate.status == 'failed' %}
+  <div class="alert alert-error" role="alert">
+    {{ candidate.message or 'We could not read this document. Try a different DOCX file.' }}
+  </div>
+{% endif %}
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Screening summary</h2>
+          <p>What HireFlow found in this resume.</p>
+        </div>
+        {% if candidate.status == 'indexed' %}
+          <span class="mini-badge">{{ candidate.page_count }} page{{ '' if candidate.page_count == 1 else 's' }}</span>
+        {% endif %}
+      </div>
+
+      <div class="summary-grid">
+        <div class="score-card">
+          <div class="score-ring" style="--score: {{ candidate.match if candidate.status == 'indexed' else 0 }}">
+            <span>{{ candidate.match if candidate.status == 'indexed' else '—' }}{% if candidate.status == 'indexed' %}<small>%</small>{% endif %}</span>
+          </div>
+          <div>
+            <strong>Rubric match</strong>
+            <p>Based on the keywords configured for {{ candidate.role }}.</p>
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <span class="summary-label">Private keyword matches</span>
+          {% if candidate.keyword_hits %}
+            <div class="keyword-tags">
+              {% for hit in candidate.keyword_hits %}
+                <span class="keyword-tag">{{ hit.keyword }} <b>{{ hit.count }}</b></span>
+              {% endfor %}
+            </div>
+          {% elif candidate.status == 'indexed' %}
+            <p class="muted">No rubric keywords were found in this resume.</p>
+          {% else %}
+            <p class="muted">Keyword matching starts after the document is parsed.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Screening timeline</h2>
+          <p>Every step is recorded in the workspace audit log.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item is-done">
+          <span class="timeline-dot"></span>
+          <div>
+            <strong>Resume uploaded</strong>
+            <p>{{ candidate.filename }} was received from {{ candidate.source }}.</p>
+            <span>{{ candidate.uploaded_at }}</span>
+          </div>
+        </div>
+
+        <div class="timeline-item {% if candidate.status in ['indexed', 'failed'] %}is-done{% elif processing %}is-active{% endif %}">
+          <span class="timeline-dot"></span>
+          <div>
+            <strong>Document parsed</strong>
+            <p>The importer read the DOCX package and extracted text in memory.</p>
+            {% if candidate.status in ['indexed', 'failed'] %}<span>Completed</span>{% elif processing %}<span>In progress</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="timeline-item {% if candidate.status == 'indexed' %}is-done{% elif processing %}is-active{% endif %}">
+          <span class="timeline-dot"></span>
+          <div>
+            <strong>Rubric matched</strong>
+            <p>Keywords were counted against the {{ candidate.role }} rubric.</p>
+            {% if candidate.status == 'indexed' %}<span>Completed</span>{% elif processing %}<span>Waiting</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="timeline-item {% if candidate.status == 'indexed' %}is-done{% endif %}">
+          <span class="timeline-dot"></span>
+          <div>
+            <strong>Ready for review</strong>
+            <p>The candidate is ready for a recruiter decision.</p>
+            {% if candidate.status == 'indexed' %}<span>Ready</span>{% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="detail-side">
+    <section class="panel private-panel">
+      <span class="private-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="5" y="10" width="14" height="10" rx="3" />
+          <path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" stroke-linecap="round" />
+          <circle cx="12" cy="15" r="1.4" />
+        </svg>
+      </span>
+      <h2>Private by design</h2>
+      <p>
+        Resume text is used in memory for keyword matching and then discarded.
+        It is never displayed in the pipeline, returned by the API, or included
+        in exports.
+      </p>
+      <ul class="private-list">
+        <li>Text is not stored after screening.</li>
+        <li>Only rubric metadata is retained.</li>
+        <li>Access follows workspace roles.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Candidate details</h2>
+        </div>
+      </div>
+      <div class="detail-list">
+        <div><span>Role</span><strong>{{ candidate.role }}</strong></div>
+        <div><span>Source</span><strong>{{ candidate.source }}</strong></div>
+        <div><span>Stage</span><strong>{{ candidate.stage }}</strong></div>
+        <div><span>Document</span><strong>{{ candidate.size_label }}</strong></div>
+        <div><span>Candidate ID</span><code>{{ candidate.id }}</code></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Team notes</h2>
+          <p>Visible to the hiring team.</p>
+        </div>
+      </div>
+      <div class="note-box">
+        <span class="avatar avatar-xs avatar-2">{{ initials(current_user.name) }}</span>
+        <p>Add a note after your screening call. Notes are shared with the hiring manager.</p>
+      </div>
+      <button class="btn btn-ghost btn-block" type="button">Write a note</button>
+    </section>
+  </aside>
+</div>
+{% endblock %}

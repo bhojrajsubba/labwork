@@ -1,0 +1,92 @@
+<aside class="sidebar">
+  <a class="brand brand-light sidebar-brand" href="/app">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="4" width="8" height="24" rx="4" fill="currentColor" />
+        <rect x="20" y="4" width="8" height="24" rx="4" fill="currentColor" opacity="0.55" />
+        <path d="M12 16h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    </span>
+    <span>HireFlow</span>
+  </a>
+
+  <div class="workspace-pill">
+    <span class="workspace-avatar">NT</span>
+    <div>
+      <strong>{{ workspace_name }}</strong>
+      <span>{{ current_user.plan }} plan</span>
+    </div>
+  </div>
+
+  <nav class="side-nav" aria-label="Workspace">
+    <span class="side-label">Workspace</span>
+
+    <a class="side-link {% if page == 'dashboard' %}is-active{% endif %}" href="/app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+      </svg>
+      <span>Overview</span>
+    </a>
+
+    <a class="side-link {% if page == 'candidates' %}is-active{% endif %}" href="/app/candidates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2" stroke-linecap="round" />
+        <path d="M16 5.5a3 3 0 010 5.8M17.5 14.8c2 .6 3.2 2.3 3.7 5.2" stroke-linecap="round" />
+      </svg>
+      <span>Candidates</span>
+      <span class="side-count">{{ total_candidates if total_candidates is defined else '' }}</span>
+    </a>
+
+    <a class="side-link {% if page == 'roles' %}is-active{% endif %}" href="/app/roles">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="4" y="7" width="16" height="13" rx="3" />
+        <path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M4 12h16" stroke-linecap="round" />
+      </svg>
+      <span>Roles</span>
+    </a>
+
+    <a class="side-link {% if page == 'interviews' %}is-active{% endif %}" href="/app/interviews">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3.5" y="5" width="17" height="15" rx="3" />
+        <path d="M8 3.5v3M16 3.5v3M3.5 10h17" stroke-linecap="round" />
+        <path d="M8 14h3M8 17h6" stroke-linecap="round" />
+      </svg>
+      <span>Interviews</span>
+      <span class="side-dot"></span>
+    </a>
+
+    <span class="side-label side-label-spaced">Workspace</span>
+
+    <a class="side-link {% if page == 'settings' %}is-active{% endif %}" href="/app/settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2h-4v-.2a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H2.8v-4h.2a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.6v-.2h4V3a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H21a1.7 1.7 0 00-1.6 1z" stroke-linejoin="round" />
+      </svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <a class="sidebar-help" href="#">
+      <span class="help-icon">?</span>
+      <span>Help &amp; docs</span>
+    </a>
+    <div class="sidebar-user">
+      <span class="avatar avatar-sm">{{ initials(current_user.name) }}</span>
+      <div>
+        <strong>{{ current_user.name }}</strong>
+        <span>{{ current_user.role }}</span>
+      </div>
+      <a class="sidebar-logout" href="/logout" title="Sign out" aria-label="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 8V5.5A1.5 1.5 0 0012.5 4h-7A1.5 1.5 0 004 5.5v13A1.5 1.5 0 005.5 20h7a1.5 1.5 0 001.5-1.5V16" stroke-linecap="round" />
+          <path d="M9 12h11m0 0l-3.5-3.5M20 12l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</aside>

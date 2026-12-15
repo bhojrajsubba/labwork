@@ -1,0 +1,88 @@
+{% extends "app_base.html" %}
+{% block title %}Interviews · HireFlow{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Interviews</p>
+    <h1>Interview schedule</h1>
+    <p class="page-lede">Keep the calendar and the candidate record in sync.</p>
+  </div>
+  <div class="heading-actions">
+    <button class="btn btn-ghost" type="button">Sync calendar</button>
+    <button class="btn btn-primary" type="button">Schedule interview</button>
+  </div>
+</div>
+
+<div class="interview-layout">
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Upcoming</h2>
+        <p>Next five business days.</p>
+      </div>
+      <span class="mini-badge">3 scheduled</span>
+    </div>
+
+    <div class="interview-list">
+      {% for interview in interviews %}
+        <article class="interview-row">
+          <div class="interview-date">
+            <strong>{{ interview.time.split(',')[0] }}</strong>
+            <span>{{ interview.time.split(',')[1] if ',' in interview.time else '' }}</span>
+          </div>
+          <div class="interview-main">
+            <div>
+              <strong>{{ interview.candidate }}</strong>
+              <span>{{ interview.role }}</span>
+            </div>
+            <span class="interview-kind">{{ interview.kind }}</span>
+          </div>
+          <div class="interview-person">
+            <span class="avatar avatar-xs avatar-{{ loop.index + 1 }}">{{ initials(interview.interviewer) }}</span>
+            <span>{{ interview.interviewer }}</span>
+          </div>
+          <span class="status-pill {{ 'status-indexed' if interview.status == 'Confirmed' else 'status-queued' }}">
+            <i></i>{{ interview.status }}
+          </span>
+          <button class="icon-btn" type="button" aria-label="Open interview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="interview-side">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>This week</h2>
+          <p>Team workload</p>
+        </div>
+      </div>
+      <div class="health-row"><span>Interviews scheduled</span><strong>14</strong></div>
+      <div class="health-row"><span>Scorecards due</span><strong>5</strong></div>
+      <div class="health-row"><span>Average feedback time</span><strong>18h</strong></div>
+      <div class="health-note"><span class="health-dot"></span> All interviewers have confirmed availability.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Interview kit</h2>
+          <p>Shared with the team</p>
+        </div>
+      </div>
+      <ul class="link-list">
+        <li><a href="#">Backend engineer rubric <span>→</span></a></li>
+        <li><a href="#">Product design portfolio guide <span>→</span></a></li>
+        <li><a href="#">Customer success scenario <span>→</span></a></li>
+        <li><a href="#">Scorecard calibration notes <span>→</span></a></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}
