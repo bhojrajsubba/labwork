@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview · Meridian</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/branding.css" />
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    {% include "partials/sidebar.html" %}
+
+    <main class="app-main">
+      {% include "partials/topbar.html" %}
+
+      <div class="app-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Overview</p>
+            <h1>Good morning, {{ first_name(current_user.name) }}.</h1>
+            <p class="page-lede">Here's how Meridian Labs is spending this month.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="btn btn-ghost" type="button">Export</button>
+            <button class="btn btn-dark" type="button">New expense</button>
+          </div>
+        </div>
+
+        <section class="stat-grid" aria-label="Key metrics">
+          <article class="stat-card">
+            <span class="stat-label">Monthly spend</span>
+            <strong>{{ current_user.stats.monthlySpend|money }}</strong>
+            <span class="stat-delta stat-delta-up">↑ 12.4% vs last month</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Active cards</span>
+            <strong>{{ current_user.stats.activeCards }}</strong>
+            <span class="stat-delta">Across {{ current_user.stats.teamMembers }} team members</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pending approvals</span>
+            <strong>{{ current_user.stats.pendingApprovals }}</strong>
+            <span class="stat-delta stat-delta-warn">Needs review</span>
+          </article>
+          <article class="stat-card stat-card-accent">
+            <span class="stat-label">Budget utilization</span>
+            <strong>{{ current_user.stats.budgetUtilization }}%</strong>
+            <div class="progress"><span style="width: {{ current_user.stats.budgetUtilization }}%"></span></div>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel transactions-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Recent transactions</h2>
+                <p>Latest activity across your workspace.</p>
+              </div>
+              <a href="#" class="panel-link">View all →</a>
+            </div>
+
+            <div class="table-wrap">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th>Vendor</th>
+                    <th>Card</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th class="align-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for tx in transactions %}
+                    <tr>
+                      <td>
+                        <div class="vendor-cell">
+                          <span class="vendor-mark">{{ tx.vendor[0] }}</span>
+                          <div>
+                            <strong>{{ tx.vendor }}</strong>
+                            <span>{{ tx.category }}</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="muted">{{ tx.card }}</td>
+                      <td><span class="status status-{{ tx.status|lower }}">{{ tx.status }}</span></td>
+                      <td class="muted">{{ tx.date }}</td>
+                      <td class="align-right amount">{{ tx.amount|money }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="side-stack">
+            <section class="panel brand-side-card dashboard-logo-card">
+              <div class="panel-head panel-head-tight" style="padding: 0;">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-dot"></span> Brand studio</p>
+                  <h2>Workspace logo</h2>
+                </div>
+                <span class="status status-cleared">Live</span>
+              </div>
+              <div class="logo-frame">
+                <img src="{{ workspace.logo_url }}" alt="{{ workspace.logo_title or 'Workspace logo' }}" />
+              </div>
+              <div class="logo-meta">
+                <div class="logo-meta-row">
+                  <span>Format</span>
+                  <strong>{{ workspace.logo_format|upper }}</strong>
+                </div>
+                <div class="logo-meta-row">
+                  <span>Dimensions</span>
+                  <strong>{{ workspace.logo_width }} x {{ workspace.logo_height }}</strong>
+                </div>
+              </div>
+              <a class="panel-link" href="/settings/branding">Manage branding →</a>
+            </section>
+
+            <section class="panel brand-side-card">
+              <span class="vault-badge">Restricted</span>
+              <h2>Billing export</h2>
+              <p>
+                Month-end PDF statements are signed with the workspace billing key.
+                Key material is managed by Finance Ops and stays inside the private
+                service volume.
+              </p>
+              <div class="service-card">
+                <span>Service</span>
+                <strong>billing-export</strong>
+                <span style="margin-top: 6px;">Signing algorithm</span>
+                <strong>RS256</strong>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <p class="app-footnote">Meridian Labs · Demo environment · All data is synthetic.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

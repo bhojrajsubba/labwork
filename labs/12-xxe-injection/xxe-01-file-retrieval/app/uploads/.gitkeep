@@ -1,0 +1,2 @@
+# Runtime uploads are stored here inside the container.
+# The directory is recreated by the Dockerfile when the image is built.

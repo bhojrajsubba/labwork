@@ -1,0 +1,14 @@
+# Standalone Docker Compose for Lab 08 (XXE Injection - SVG Logo File Retrieval)
+# Run from this directory: docker compose -f docker-compose.lab.yml up --build
+# Values fall back to local defaults when the root .env is not present.
+
+services:
+  xxe01-app:
+    build:
+      context: ./app
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:${PORT:-8081}:5000"
+    environment:
+      - MODE=${MODE:-vulnerable}
+      - SECRET_KEY=${SECRET_KEY:-meridian_lab_secret_change_me}
+    restart: unless-stopped

@@ -326,6 +326,25 @@ services:
       - nosql02-net
     restart: unless-stopped
 
+  # ==========================================
+  # Lab 08: XXE Injection (SVG Logo File Retrieval)
+  # Profile: xxe-01
+  # ==========================================
+  xxe01-app:
+    build:
+      context: ./labs/12-xxe-injection/xxe-01-file-retrieval/app
+    profiles: ["xxe-01"]
+    ports:
+      - "${HOST_BIND_IP}:${PORT}:5000"
+    env_file:
+      - .env
+    environment:
+      - MODE=${MODE}
+      - SECRET_KEY=${SECRET_KEY}
+    networks:
+      - xxe01-net
+    restart: unless-stopped
+
 networks:
   wcd01-net:
     driver: bridge
@@ -340,6 +359,8 @@ networks:
   nosql01-net:
     driver: bridge
   nosql02-net:
+    driver: bridge
+  xxe01-net:
     driver: bridge
 
 volumes:

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branding · Meridian</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/branding.css" />
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    {% include "partials/sidebar.html" %}
+
+    <main class="app-main">
+      {% include "partials/topbar.html" %}
+
+      <div class="app-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Settings / Branding</p>
+            <h1>Workspace branding</h1>
+            <p class="page-lede">Upload the logo your team sees across Meridian.</p>
+          </div>
+          <div class="heading-actions">
+            <a class="btn btn-ghost" href="/dashboard">Back to overview</a>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-main">
+            <section class="panel brand-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Workspace logo</h2>
+                  <p>Used in navigation, statements, and approval emails.</p>
+                </div>
+                <span class="status status-cleared">Live</span>
+              </div>
+
+              <div class="brand-preview-row">
+                <div class="logo-frame">
+                  <img id="logo-preview" src="{{ workspace.logo_url }}" alt="{{ workspace.logo_title or 'Workspace logo' }}" />
+                </div>
+                <div class="logo-meta">
+                  <div class="logo-meta-row">
+                    <span>Format</span>
+                    <strong id="meta-format">{{ workspace.logo_format|upper }}</strong>
+                  </div>
+                  <div class="logo-meta-row">
+                    <span>Dimensions</span>
+                    <strong id="meta-dimensions">{{ workspace.logo_width }} x {{ workspace.logo_height }}</strong>
+                  </div>
+                  <div class="logo-meta-row">
+                    <span>Updated</span>
+                    <strong id="meta-updated">{{ workspace.updated_at }}</strong>
+                  </div>
+                  <div class="logo-meta-row">
+                    <span>Source</span>
+                    <code id="meta-source">{{ workspace.last_filename }}</code>
+                  </div>
+                </div>
+              </div>
+
+              <form id="logo-form" class="upload-form" method="post"
+                    action="/api/branding/logo" enctype="multipart/form-data">
+                <div class="upload-drop" id="upload-dropzone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4 15v3.5A2.5 2.5 0 006.5 21h11a2.5 2.5 0 002.5-2.5V15" stroke-linecap="round" />
+                  </svg>
+                  <strong>Drop a logo here, or choose a file</strong>
+                  <p>
+                    PNG, JPEG, or SVG up to 1 MB. For SVG logos, Meridian reads the
+                    <code>&lt;title&gt;</code> element and uses it as the logo's accessible
+                    alt text.
+                  </p>
+                  <div class="upload-actions">
+                    <input class="file-input" id="logo-input" name="logo" type="file"
+                           accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg" />
+                    <label class="btn btn-ghost" for="logo-input">Choose file</label>
+                    <button class="btn btn-dark" id="upload-button" type="submit">Upload logo</button>
+                  </div>
+                  <span class="selected-file" id="selected-file">No file selected yet.</span>
+                </div>
+                <div id="upload-status" class="alert upload-status" role="status" hidden></div>
+              </form>
+            </section>
+
+            <section class="panel alt-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Extracted alt text</h2>
+                  <p>The accessible name Meridian stores for the current logo.</p>
+                </div>
+                <span class="status status-cleared">Synced</span>
+              </div>
+              <pre class="alt-pre{% if not workspace.logo_title %} is-empty{% endif %}" id="alt-text">{{ workspace.logo_title }}</pre>
+              <p class="alt-note">
+                SVG uploads are parsed server-side so the title can be reused as alt text.
+                PNG and JPEG uploads have no SVG title, so this field is empty for those files.
+              </p>
+            </section>
+          </div>
+
+          <aside class="settings-side">
+            <section class="panel brand-side-card">
+              <span class="vault-badge">Brand guidelines</span>
+              <h2>Make it legible everywhere</h2>
+              <p>Meridian renders the same asset in the sidebar, PDF statements, and approval emails.</p>
+              <ul class="hint-list">
+                <li>Recommended canvas: 320 x 80 px.</li>
+                <li>SVG logos keep their shape at every size.</li>
+                <li>Transparent backgrounds work best on dark navigation.</li>
+                <li>Include a short SVG title for accessibility.</li>
+              </ul>
+            </section>
+
+            <section class="panel brand-side-card">
+              <span class="vault-badge">Restricted</span>
+              <h2>Signed billing exports</h2>
+              <p>
+                Month-end PDF exports are signed with the workspace billing key.
+                Key material is managed by Finance Ops and never leaves the private
+                service volume.
+              </p>
+              <div class="service-card">
+                <span>Service</span>
+                <strong>billing-export</strong>
+                <span style="margin-top: 6px;">Signing algorithm</span>
+                <strong>RS256</strong>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <p class="app-footnote">Meridian Labs · Demo environment · All data is synthetic.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/branding.js" defer></script>
+</body>
+</html>

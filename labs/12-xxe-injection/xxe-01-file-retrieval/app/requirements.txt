@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+gunicorn>=21.2,<24
+lxml>=5.0,<7
+defusedxml>=0.7.1,<1
+Pillow>=10.0,<13
