@@ -1,0 +1,23 @@
+{% extends "public_base.html" %}
+{% block title %}Admin access required · OrbitDesk{% endblock %}
+{% block content %}
+<section class="center-page">
+  <div class="center-card center-card--error">
+    <div class="center-icon center-icon--error" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+    </div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> 403 · RESTRICTED AREA</span>
+    <h1>Admin access required</h1>
+    <p class="center-lead">
+      This area is limited to workspace administrators. Your account is signed in with agent permissions.
+    </p>
+    <div class="center-actions">
+      {% if current_user %}
+      <a class="btn btn-coral btn-block" href="{{ url_for('dashboard') }}">← Back to your overview</a>
+      {% else %}
+      <a class="btn btn-coral btn-block" href="{{ url_for('login') }}">Sign in with an admin account</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

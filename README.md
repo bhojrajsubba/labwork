@@ -92,7 +92,7 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 | **07** | **Information Disclosure** | `info-01-git-leak-heap` | Nginx + Python | 🗓️ Planned |
 | **08** | **Access Control (IDOR)** | `idor-01-horizontal-privesc` | Python FastAPI | 🗓️ Planned |
 | **09** | **File Upload** | `upload-01-polyglot-bypass` | PHP 8 + Apache | 🗓️ Planned |
-| **10** | **Race Conditions** | `race-01-limit-overrun` | Python Flask + Postgres | 🗓️ Planned |
+| **10** | **Race Conditions** | `race-01-reset-token-null` | Python Flask + Postgres + Worker | ✅ Complete |
 | **11** | **SSRF** | `ssrf-01-internal-admin-bypass` | Python Flask + Internal Admin | 🗓️ Planned |
 | **12** | **XXE Injection** | `xxe-01-file-retrieval` | Python Flask + lxml + Pillow | ✅ Complete |
 | | | `xxe-02-docx-aws-credentials` | Python Flask + lxml + mock IMDS/S3 + OOB canary | ✅ Complete |
@@ -116,6 +116,13 @@ vuln-labs/
 │   │       ├── app/        # Flask backend with MODE switch
 │   │       ├── cache/      # Nginx proxy with caching rules
 │   │       └── bot/        # Lightweight victim crawler
+│   ├── 10-race-conditions/
+│   │   └── race-01-reset-token-null/
+│   │       ├── README.md   # NULL-token password-reset race walkthrough
+│   │       ├── exploit.py  # Concurrent race verifier
+│   │       ├── turbo_intruder.py
+│   │       ├── docker-compose.lab.yml
+│   │       └── app/        # Flask + PostgreSQL + reset worker
 │   ├── 12-xxe-injection/
 │   │   ├── xxe-01-file-retrieval/
 │   │   │   ├── README.md   # SVG XXE discovery and remediation walkthrough
@@ -137,5 +144,17 @@ vuln-labs/
 │           ├── README.md   # Blind regex token-oracle walkthrough
 │           ├── exploit.py  # Automated token-extraction verifier
 │           └── app/        # Node.js + Express + MongoDB product app
-└── shared/                 # Shared base templates and helper utilities
+└── shared/                 # Shared templates and lab logging helper
+    ├── README.md           # Full-visibility JSON logging standard
+    └── python/
+        └── lab_logging.py  # Reused by apps, workers, and SQLAlchemy engines
 ```
+
+## 📜 Structured Lab Logging
+
+All new labs reuse `shared/python/lab_logging.py` and ship with full-visibility
+JSON logging across the web app, workers, HTTP traffic, and PostgreSQL. Logs
+intentionally include raw request bodies, credentials, tokens, session data,
+generated reset links, and SQL parameters with no redaction so every lab step
+is observable. See [`shared/README.md`](shared/README.md) for the standard and
+the lab-only warning.

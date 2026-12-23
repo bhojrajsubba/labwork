@@ -1,0 +1,43 @@
+{% extends "app_base.html" %}
+{% block title %}Team directory · OrbitDesk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> PEOPLE</span>
+    <h1>Team directory</h1>
+    <p>Everyone with access to the {{ workspace_name }} workspace.</p>
+  </div>
+  <div class="page-head-actions">
+    <button class="btn btn-coral" type="button">Invite teammate <span aria-hidden="true">+</span></button>
+  </div>
+</div>
+
+<div class="team-grid">
+  {% for member in members %}
+  <article class="team-card {% if member.role == 'admin' %}team-card--admin{% endif %}">
+    <div class="team-card-top">
+      <span class="avatar avatar-lg" style="background: {{ member.avatar_color }}">{{ member.name|initials }}</span>
+      <span class="role-badge role-{{ member.role }}">{{ member.role|capitalize }}</span>
+    </div>
+    <h2>{{ member.name }}</h2>
+    <span class="team-title">{{ member.title }}</span>
+    <a class="team-email" href="mailto:{{ member.email }}">{{ member.email }}</a>
+    <div class="team-card-foot">
+      <span class="online-dot"></span>
+      <span>Active in workspace</span>
+    </div>
+    {% if member.role == 'admin' %}
+    <p class="team-admin-note">Workspace administrator — manages team access, billing, SSO, and compliance exports.</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+
+<section class="panel team-callout">
+  <div>
+    <h2>Need to review an audit export?</h2>
+    <p>Compliance exports and workspace verification tokens live in the admin-only compliance center.</p>
+  </div>
+  <a class="btn btn-navy" href="/admin/compliance">Go to compliance center</a>
+</section>
+{% endblock %}

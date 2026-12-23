@@ -1,0 +1,71 @@
+{% extends "app_base.html" %}
+{% block title %}Ticket inbox · OrbitDesk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> INBOX</span>
+    <h1>Ticket inbox</h1>
+    <p>Every customer conversation in {{ workspace_name }}, in one calm queue.</p>
+  </div>
+  <div class="page-head-actions">
+    <button class="btn btn-ghost" type="button" data-copy="{{ workspace_domain }}">Copy workspace domain</button>
+    <button class="btn btn-coral" type="button">New ticket <span aria-hidden="true">+</span></button>
+  </div>
+</div>
+
+<section class="panel ticket-panel">
+  <div class="filter-bar" role="tablist" aria-label="Filter tickets">
+    <button class="filter-chip is-active" type="button" data-filter="all">All <span>{{ counts.all }}</span></button>
+    <button class="filter-chip" type="button" data-filter="open">Open <span>{{ counts.open }}</span></button>
+    <button class="filter-chip" type="button" data-filter="pending">Pending <span>{{ counts.pending }}</span></button>
+    <button class="filter-chip" type="button" data-filter="escalated">Escalated <span>{{ counts.escalated }}</span></button>
+    <button class="filter-chip" type="button" data-filter="resolved">Resolved <span>{{ counts.resolved }}</span></button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="ticket-table">
+      <thead>
+        <tr>
+          <th>Conversation</th>
+          <th>Requester</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Assignee</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ticket in tickets %}
+        <tr data-status="{{ ticket.status|lower }}">
+          <td>
+            <div class="table-ticket">
+              <span class="ticket-id">#{{ 4800 + ticket.id }}</span>
+              <strong>{{ ticket.subject }}</strong>
+              <span>{{ ticket.category }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="table-person">
+              <span class="avatar avatar-xs" style="background:#14213d">{{ ticket.requester|initials }}</span>
+              <div>
+                <strong>{{ ticket.requester }}</strong>
+                <span>{{ ticket.requester_email }}</span>
+              </div>
+            </div>
+          </td>
+          <td><span class="priority-pill priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td>
+          <td><span class="status-badge status-{{ ticket.status|lower }}">{{ ticket.status }}</span></td>
+          <td>
+            <span class="ticket-assignee">
+              <span class="avatar avatar-xs" style="background:#ffb199">{{ ticket.assignee|initials }}</span>
+              <span>{{ ticket.assignee }}</span>
+            </span>
+          </td>
+          <td class="muted-cell">{{ ticket.updated_at|time_ago }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

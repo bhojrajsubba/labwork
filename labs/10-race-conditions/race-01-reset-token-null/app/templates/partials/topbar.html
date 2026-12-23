@@ -1,0 +1,24 @@
+<header class="app-topbar">
+  <button class="mobile-menu-btn" type="button" data-sidebar-toggle aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
+  </button>
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4 4" stroke-linecap="round" />
+    </svg>
+    <span>Search tickets, customers, teammates…</span>
+    <kbd>⌘ K</kbd>
+  </div>
+  <div class="topbar-actions">
+    <span class="mode-badge mode-badge--{{ mode }}"><span></span> {{ lab_mode }} lab</span>
+    <button class="icon-btn" type="button" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 9a6 6 0 1112 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z" stroke-linejoin="round" />
+        <path d="M10 18a2.2 2.2 0 004 0" stroke-linecap="round" />
+      </svg>
+      <span class="notify-dot"></span>
+    </button>
+    <span class="avatar" style="background: {{ current_user.avatar_color }}">{{ current_user.name|initials }}</span>
+  </div>
+</header>

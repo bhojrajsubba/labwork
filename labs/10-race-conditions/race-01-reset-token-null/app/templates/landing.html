@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitDesk — Support that feels effortless</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a36'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='47' cy='18' r='6' fill='%2314213d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="public-page landing-page">
+  <header class="public-nav public-nav--overlay">
+    <a class="brand brand--public" href="{{ url_for('landing') }}" aria-label="OrbitDesk home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="7" r="4" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">Orbit<span>Desk</span></span>
+    </a>
+    <nav class="public-nav-links" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#customers">Customers</a>
+      <a href="#security">Security</a>
+    </nav>
+    <div class="public-nav-actions">
+      {% if current_user %}
+        <a class="nav-text" href="{{ url_for('dashboard') }}">Open workspace</a>
+        <span class="nav-avatar" style="background: {{ current_user.avatar_color }}">{{ current_user.name|initials }}</span>
+      {% else %}
+        <a class="nav-text" href="{{ url_for('login') }}">Sign in</a>
+        <a class="btn btn-coral btn-sm" href="{{ url_for('login') }}">Try the demo</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> THE SUPPORT DESK FOR MODERN TEAMS</span>
+      <h1>Support that feels <em>effortless.</em></h1>
+      <p class="hero-lead">
+        OrbitDesk brings every conversation, customer detail, and teammate into one
+        calm workspace — so your team can answer faster without losing the human touch.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-coral btn-lg" href="{{ url_for('login') }}">Open the live demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#workflow">See how it works</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatar-stack" aria-hidden="true">
+          <span style="background:#ff8a65">PN</span>
+          <span style="background:#0f8b8d">JL</span>
+          <span style="background:#6c63a8">MP</span>
+          <span style="background:#f2a541">TB</span>
+        </div>
+        <p><strong>2,400+ support teams</strong><br />keep their inboxes human with OrbitDesk.</p>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit-ring orbit-ring--one"></div>
+      <div class="orbit-ring orbit-ring--two"></div>
+      <div class="float-card ticket-card-main">
+        <div class="ticket-card-top">
+          <span class="mini-brand"><span class="mini-logo">O</span> Brightline Support</span>
+          <span class="priority-pill priority-urgent">Urgent</span>
+        </div>
+        <p class="ticket-card-kicker">#4821 · Access</p>
+        <h3>SSO login loop for new hires</h3>
+        <p class="ticket-card-text">“New teammates get redirected back to the login page after approving the SSO prompt…”</p>
+        <div class="ticket-card-footer">
+          <span class="avatar avatar-sm" style="background:#6c63a8">MO</span>
+          <span>Marcus Okafor</span>
+          <span class="dot-sep">•</span>
+          <span>2m ago</span>
+          <span class="ticket-card-assignee">Maya P.</span>
+        </div>
+      </div>
+      <div class="float-card stat-card stat-card--reply">
+        <span class="stat-icon">⚡</span>
+        <div>
+          <strong>42s</strong>
+          <span>avg. first reply</span>
+        </div>
+      </div>
+      <div class="float-card stat-card stat-card--csat">
+        <div class="csat-ring"><span>96</span></div>
+        <div>
+          <strong>CSAT score</strong>
+          <span>Up 8% this month</span>
+        </div>
+      </div>
+      <div class="float-card snippet-card">
+        <div class="snippet-avatar" style="background:#ff5a36">PN</div>
+        <div class="snippet-bubble">
+          <strong>Priya Nair</strong>
+          <p>“We’ll get this fixed before your team’s next onboarding — promise.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-strip" id="customers">
+    <span>Trusted by teams who answer with care</span>
+    <div class="logo-row">
+      <strong>lumenmail</strong>
+      <strong>Northstar</strong>
+      <strong>Fieldnote</strong>
+      <strong>papertrail</strong>
+      <strong>kestrel ops</strong>
+    </div>
+  </section>
+
+  <section class="features-section" id="product">
+    <div class="section-head">
+      <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> BUILT FOR CALM SUPPORT</span>
+      <h2>Everything you need to reply like you mean it.</h2>
+      <p>Less tab-hopping, fewer internal handoffs, and a shared view of every customer conversation.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card feature-card--coral">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16v10H8l-4 3v-13Z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>One shared inbox</h3>
+        <p>Every ticket, email, and chat lands in a single queue your whole team can see — with clear ownership and zero duplicate replies.</p>
+        <span class="feature-link">Explore the inbox →</span>
+      </article>
+      <article class="feature-card feature-card--teal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </div>
+        <h3>Quiet automations</h3>
+        <p>Route by topic, trigger follow-ups, and surface help articles — without making customers feel like they’re talking to a robot.</p>
+        <span class="feature-link">See workflows →</span>
+      </article>
+      <article class="feature-card feature-card--navy">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17V9M10 17V5M16 17v-7M22 17H2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Insights you’ll use</h3>
+        <p>Understand response times, team load, and satisfaction trends at a glance. No twenty-tab spreadsheet required.</p>
+        <span class="feature-link">View reporting →</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="workflow-section" id="workflow">
+    <div class="workflow-copy">
+      <span class="eyebrow eyebrow--cream"><span class="eyebrow-dot"></span> HOW IT FLOWS</span>
+      <h2>From “we need help” to “we’ve got you” in one thread.</h2>
+      <p>
+        OrbitDesk keeps context attached to every conversation. Teammates pick up
+        where someone left off, and customers never have to repeat themselves.
+      </p>
+      <ol class="workflow-steps">
+        <li>
+          <span class="step-number">01</span>
+          <div>
+            <strong>Conversations arrive sorted.</strong>
+            <span>Priority, topic, and customer history are ready before anyone replies.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">02</span>
+          <div>
+            <strong>Your team collaborates quietly.</strong>
+            <span>Internal notes and mentions stay out of the customer view.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">03</span>
+          <div>
+            <strong>Follow-ups close themselves.</strong>
+            <span>Reminders and CSAT surveys are sent at exactly the right moment.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="workflow-visual" aria-hidden="true">
+      <div class="inbox-preview">
+        <div class="inbox-preview-head">
+          <span class="inbox-dot"></span>
+          <strong>Today’s queue</strong>
+          <span>8 conversations</span>
+        </div>
+        <div class="preview-row preview-row--active">
+          <span class="status-badge status-open">Open</span>
+          <div>
+            <strong>Duplicate charge on annual renewal</strong>
+            <span>Sofia Ramirez · Billing · 6m ago</span>
+          </div>
+          <span class="avatar avatar-xs" style="background:#0f8b8d">JL</span>
+        </div>
+        <div class="preview-row">
+          <span class="status-badge status-escalated">Escalated</span>
+          <div>
+            <strong>SSO login loop for new hires</strong>
+            <span>Marcus Okafor · Access · 1h ago</span>
+          </div>
+          <span class="avatar avatar-xs" style="background:#f2a541">MP</span>
+        </div>
+        <div class="preview-row">
+          <span class="status-badge status-pending">Pending</span>
+          <div>
+            <strong>Export CSV missing custom fields</strong>
+            <span>Hannah Kim · Reporting · 3h ago</span>
+          </div>
+          <span class="avatar avatar-xs" style="background:#0f8b8d">JL</span>
+        </div>
+        <div class="inbox-preview-foot">
+          <div class="pulse-bars">
+            <span style="height:35%"></span><span style="height:55%"></span><span style="height:43%"></span><span style="height:72%"></span><span style="height:60%"></span><span style="height:88%"></span><span style="height:66%"></span>
+          </div>
+          <span>Resolved this week <strong>+18%</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="security-band" id="security">
+    <div>
+      <span class="eyebrow eyebrow--cream"><span class="eyebrow-dot"></span> SECURITY BY DEFAULT</span>
+      <h2>Customer trust is part of the product.</h2>
+      <p>Encrypted sessions, role-based admin access, audit-friendly workspace controls, and a security team that actually answers email.</p>
+    </div>
+    <div class="security-pills">
+      <span>SOC 2 ready</span>
+      <span>SSO &amp; SCIM</span>
+      <span>Role-based access</span>
+      <span>Data residency</span>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> READY WHEN YOU ARE</span>
+      <h2>Give your next customer a better first reply.</h2>
+      <p>Explore the Brightline Support demo workspace and try OrbitDesk for yourself.</p>
+    </div>
+    <a class="btn btn-coral btn-lg" href="{{ url_for('login') }}">Sign in to the demo <span aria-hidden="true">→</span></a>
+  </section>
+
+  <footer class="public-footer public-footer--landing">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--small" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="7" r="4" fill="currentColor"/></svg>
+      </span>
+      <span>OrbitDesk</span>
+    </div>
+    <p>Calm, fast support software for teams who care about every reply.</p>
+    <div class="footer-links">
+      <span>© 2026 OrbitDesk, Inc.</span>
+      <a href="#security">Security</a>
+      <a href="#product">Product</a>
+      <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </footer>
+</body>
+</html>

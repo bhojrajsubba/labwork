@@ -1,0 +1,114 @@
+{% extends "app_base.html" %}
+{% block title %}Workspace settings · OrbitDesk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> WORKSPACE</span>
+    <h1>Settings</h1>
+    <p>Profile, notifications, and security defaults for {{ workspace_name }}.</p>
+  </div>
+</div>
+
+<div class="settings-grid">
+  <section class="panel settings-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Workspace profile</h2>
+        <p>How your workspace appears to customers and teammates.</p>
+      </div>
+    </div>
+    <div class="settings-fields">
+      <label class="field">
+        <span>Workspace name</span>
+        <input type="text" value="{{ workspace_name }}" readonly />
+      </label>
+      <label class="field">
+        <span>Support domain</span>
+        <input type="text" value="{{ workspace_domain }}" readonly />
+      </label>
+      <div class="field-grid">
+        <label class="field">
+          <span>Timezone</span>
+          <input type="text" value="America/New_York (UTC−05:00)" readonly />
+        </label>
+        <label class="field">
+          <span>Default language</span>
+          <input type="text" value="English (US)" readonly />
+        </label>
+      </div>
+      <button class="btn btn-coral" type="button">Save changes</button>
+    </div>
+  </section>
+
+  <section class="panel settings-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Password &amp; security</h2>
+        <p>Account recovery and session controls.</p>
+      </div>
+    </div>
+    <div class="security-list">
+      <div class="security-row">
+        <div>
+          <strong>Password reset links</strong>
+          <span>Reset emails are issued asynchronously and expire after 30 minutes.</span>
+        </div>
+        <span class="status-badge status-open">Enabled</span>
+      </div>
+      <div class="security-row">
+        <div>
+          <strong>Single sign-on (SSO)</strong>
+          <span>SAML is available on the Team plan.</span>
+        </div>
+        <span class="status-badge status-pending">Not configured</span>
+      </div>
+      <div class="security-row">
+        <div>
+          <strong>Session timeout</strong>
+          <span>Signed-in teammates stay active for 12 hours.</span>
+        </div>
+        <span class="status-badge status-resolved">12 hours</span>
+      </div>
+      <div class="security-row">
+        <div>
+          <strong>Compliance exports</strong>
+          <span>Monthly audit exports are available to workspace admins.</span>
+        </div>
+        <a class="text-link" href="/admin/compliance">View compliance →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel settings-panel settings-panel--wide">
+    <div class="panel-head">
+      <div>
+        <h2>Notifications</h2>
+        <p>Choose what OrbitDesk sends to your team inbox.</p>
+      </div>
+    </div>
+    <div class="toggle-list">
+      <div class="toggle-row">
+        <div>
+          <strong>New conversation assigned to me</strong>
+          <span>Immediate email when a ticket lands in your queue.</span>
+        </div>
+        <span class="toggle is-on" aria-hidden="true"><span></span></span>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>Escalation digest</strong>
+          <span>A daily summary of escalated and at-risk conversations.</span>
+        </div>
+        <span class="toggle is-on" aria-hidden="true"><span></span></span>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>CSAT survey responses</strong>
+          <span>Get notified when a customer leaves feedback.</span>
+        </div>
+        <span class="toggle" aria-hidden="true"><span></span></span>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

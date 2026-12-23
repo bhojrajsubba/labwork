@@ -1,0 +1,90 @@
+<aside class="sidebar" id="sidebar">
+  <a class="brand brand-light sidebar-brand" href="/app">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="3" />
+        <circle cx="25" cy="7" r="4" fill="currentColor" />
+      </svg>
+    </span>
+    <span>Orbit<span class="brand-accent">Desk</span></span>
+  </a>
+
+  <div class="workspace-pill">
+    <span class="workspace-avatar">BS</span>
+    <div>
+      <strong>{{ workspace_name }}</strong>
+      <span>Team plan · {{ workspace_domain }}</span>
+    </div>
+  </div>
+
+  <nav class="side-nav" aria-label="Workspace">
+    <span class="side-label">Inbox</span>
+
+    <a class="side-link {% if request.path == '/app' %}is-active{% endif %}" href="/app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+      </svg>
+      <span>Overview</span>
+    </a>
+
+    <a class="side-link {% if request.path == '/app/tickets' %}is-active{% endif %}" href="/app/tickets">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 6.5h16v10H8l-4 3v-13Z" stroke-linejoin="round" />
+        <path d="M8 10h8M8 13h5" stroke-linecap="round" />
+      </svg>
+      <span>Tickets</span>
+      <span class="side-dot"></span>
+    </a>
+
+    <a class="side-link {% if request.path == '/app/team' %}is-active{% endif %}" href="/app/team">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2" stroke-linecap="round" />
+        <path d="M16 5.5a3 3 0 010 5.8M17.5 14.8c2 .6 3.2 2.3 3.7 5.2" stroke-linecap="round" />
+      </svg>
+      <span>Team</span>
+    </a>
+
+    <span class="side-label side-label-spaced">Workspace</span>
+
+    <a class="side-link {% if request.path == '/app/settings' %}is-active{% endif %}" href="/app/settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2h-4v-.2a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H2.8v-4h.2a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.6v-.2h4V3a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H21a1.7 1.7 0 00-1.6 1z" stroke-linejoin="round" />
+      </svg>
+      <span>Settings</span>
+    </a>
+
+    <a class="side-link {% if request.path.startswith('/admin') %}is-active{% endif %}" href="/admin/compliance">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3.5l7 2.6v5.4c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6.1l7-2.6z" stroke-linejoin="round" />
+        <path d="M9.5 12l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Compliance</span>
+      {% if current_user.role != 'admin' %}<span class="side-lock" title="Admin only" aria-label="Admin only">Admin</span>{% endif %}
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <a class="sidebar-help" href="/app/settings">
+      <span class="help-icon">?</span>
+      <span>Help &amp; docs</span>
+    </a>
+    <div class="sidebar-user">
+      <span class="avatar avatar-sm" style="background: {{ current_user.avatar_color }}">{{ current_user.name|initials }}</span>
+      <div>
+        <strong>{{ current_user.name }}</strong>
+        <span>{{ current_user.role|capitalize }}</span>
+      </div>
+      <a class="sidebar-logout" href="/logout" title="Sign out" aria-label="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 8V5.5A1.5 1.5 0 0012.5 4h-7A1.5 1.5 0 004 5.5v13A1.5 1.5 0 005.5 20h7a1.5 1.5 0 001.5-1.5V16" stroke-linecap="round" />
+          <path d="M9 12h11m0 0l-3.5-3.5M20 12l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</aside>

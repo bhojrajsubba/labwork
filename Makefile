@@ -13,7 +13,7 @@ env-check:
 
 help:
 	@echo "Available commands:"
-	@echo "  make up LAB=<lab-name>       Start a specific lab (e.g. make up LAB=wcd-01 .. wcd-05, nosql-01, nosql-02, xxe-01, xxe-02)"
+	@echo "  make up LAB=<lab-name>       Start a specific lab (e.g. make up LAB=wcd-01 .. wcd-05, nosql-01, nosql-02, race-01, xxe-01, xxe-02)"
 	@echo "  make down LAB=<lab-name>     Stop a specific lab"
 	@echo "  make logs LAB=<lab-name>     View logs of a lab"
 	@echo "  make test LAB=<lab-name>     Run exploit test against the running lab"
@@ -55,6 +55,8 @@ test:
 		python labs/13-nosql-injection/nosql-01-login-bypass/exploit.py --url http://127.0.0.1:8081; \
 	elif [ "$(TARGET_LAB)" = "nosql-02" ]; then \
 		python labs/13-nosql-injection/nosql-02-reset-token-oracle/exploit.py --url http://127.0.0.1:8081; \
+	elif [ "$(TARGET_LAB)" = "race-01" ]; then \
+		python labs/10-race-conditions/race-01-reset-token-null/exploit.py --url http://127.0.0.1:8081; \
 	elif [ "$(TARGET_LAB)" = "xxe-01" ]; then \
 		python labs/12-xxe-injection/xxe-01-file-retrieval/exploit.py --url http://127.0.0.1:8081; \
 	elif [ "$(TARGET_LAB)" = "xxe-02" ]; then \
