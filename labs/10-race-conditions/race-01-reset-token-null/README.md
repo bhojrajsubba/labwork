@@ -47,6 +47,13 @@ password to a value you choose. Then sign in as the admin and read the flag on
 
 **Flag:** `FLAG{race_nu11_r3s3t_t0k3n}`
 
+> **No real email is sent.** OrbitDesk is a synthetic lab and has no mail
+> integration, so nothing arrives in an inbox. The forgot-password page/API
+> returns a generic notice, while the generated reset token and link appear only
+> in the reset worker's JSON log (`worker.token_generated`). See
+> [Hypothetical Reset Email](#-hypothetical-reset-email-not-sent) for the exact
+> link format and where to find it.
+
 ---
 
 ## 🧠 The Root Cause (Developer Mindset)
@@ -263,6 +270,33 @@ The lab does **not** send email and does **not** expose the generated token in
 the web response. The worker logs the generated token and reset link on the
 server for lab observability only (`email_delivered: false`).
 
+To see the link that a real deployment would have emailed, inspect the worker
+log after requesting the reset:
+
+```bash
+docker compose --env-file .env --profile race-01 logs race01-worker \
+  | grep 'worker.token_generated'
+```
+
+The event contains both `token` and `reset_link`:
+
+```json
+{
+  "event": "worker.token_generated",
+  "email": "priya.nair@brightline.support",
+  "token": "<43-character-token>",
+  "reset_link": "/reset-password?email=priya.nair%40brightline.support&token=<43-character-token>",
+  "email_delivered": false
+}
+```
+
+The token is generated with `secrets.token_urlsafe(32)` (43 URL-safe
+characters) and expires after 30 minutes. To simulate the victim opening the
+email link, prepend the lab URL to `reset_link`, for example
+`http://127.0.0.1:8081/reset-password?email=priya.nair%40brightline.support&token=<43-character-token>`.
+Each reset request invalidates earlier unused rows and produces a new token, so
+always use the latest `worker.token_generated` entry.
+
 ### Step 3: Observe the vulnerable database state (optional)
 
 If you watch the JSON logs (see [Full-Visibility Logging](#-full-visibility-logging)),
@@ -441,13 +475,13 @@ Expected secure output:
 
 ---
 
-## 📧 Hypothetical Reset Email
+## 📧 Hypothetical Reset Email (Not Sent)
 
-OrbitDesk does not integrate with an email delivery service. In a real
-deployment, the worker's generated reset link would be sent by email. For this
-lab the email is only hypothetical — the worker logs the token and link with
-`email_delivered: false`, and the UI deliberately returns the same generic
-message for known and unknown addresses:
+OrbitDesk does not integrate with an email delivery service, so **no email is
+actually sent in this lab**. There is no mailbox to check and no reset link
+appears in the HTTP response. The text below only shows what a real production
+deployment would send, and how to exercise the legitimate reset flow when
+studying the lab:
 
 ```text
 From: OrbitDesk <no-reply@orbitdesk.example>
@@ -461,12 +495,35 @@ Brightline Support workspace.
 
 Choose a new password using this link (valid for 30 minutes):
 
-http://localhost:8081/reset-password?email=priya.nair%40brightline.support&token=<64-character-token>
+http://localhost:8081/reset-password?email=priya.nair%40brightline.support&token=<43-character-token>
 
 If you did not request a password reset, you can ignore this email.
 
 — OrbitDesk Security
 ```
+
+Where to find the real link locally: every reset request produces a
+`worker.token_generated` JSON log line containing the actual `token` and
+`reset_link`. The worker does not deliver it (`email_delivered: false`); it only
+records the link so you can copy it from the logs:
+
+```bash
+# Request a reset for Priya, then read the latest worker event
+docker compose --env-file .env --profile race-01 logs race01-worker \
+  | grep 'worker.token_generated' | tail -n 1
+```
+
+Prepend `http://127.0.0.1:8081` to the logged `reset_link` (or build the URL
+from the logged `token`) to open the reset page as if you had clicked the email
+link:
+
+```text
+http://127.0.0.1:8081/reset-password?email=priya.nair%40brightline.support&token=1pfr38CoJ5FSEEWszz9cBTuz_srSSOERz6MGelMuaho
+```
+
+The token above is only an example from a previous run and is no longer valid —
+always use the token from your own latest worker log. The token is a one-time
+43-character `secrets.token_urlsafe(32)` value that expires after 30 minutes.
 
 The attacker does not need this email or token to exploit the race. The
 `/reset-password` page accepts `email` and `token` query parameters so the
