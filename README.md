@@ -93,6 +93,7 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 | **08** | **Access Control (IDOR)** | `idor-01-horizontal-privesc` | Python FastAPI | 🗓️ Planned |
 | **09** | **File Upload** | `upload-01-polyglot-bypass` | PHP 8 + Apache | 🗓️ Planned |
 | **10** | **Race Conditions** | `race-01-reset-token-null` | Python Flask + Postgres + Worker | ✅ Complete |
+| | | `race-02-coupon-redemption` | Python Flask + Postgres + async promo worker | ✅ Complete |
 | **11** | **SSRF** | `ssrf-01-internal-admin-bypass` | Python Flask + Internal Admin | 🗓️ Planned |
 | **12** | **XXE Injection** | `xxe-01-file-retrieval` | Python Flask + lxml + Pillow | ✅ Complete |
 | | | `xxe-02-docx-aws-credentials` | Python Flask + lxml + mock IMDS/S3 + OOB canary | ✅ Complete |
@@ -117,12 +118,17 @@ vuln-labs/
 │   │       ├── cache/      # Nginx proxy with caching rules
 │   │       └── bot/        # Lightweight victim crawler
 │   ├── 10-race-conditions/
-│   │   └── race-01-reset-token-null/
-│   │       ├── README.md   # NULL-token password-reset race walkthrough
-│   │       ├── exploit.py  # Concurrent race verifier
+│   │   ├── race-01-reset-token-null/
+│   │   │   ├── README.md   # NULL-token password-reset race walkthrough
+│   │   │   ├── exploit.py  # Concurrent race verifier
+│   │   │   ├── turbo_intruder.py
+│   │   │   ├── docker-compose.lab.yml
+│   │   │   └── app/        # Flask + PostgreSQL + reset worker
+│   │   └── race-02-coupon-redemption/
+│   │       ├── README.md   # Single-use coupon redemption race walkthrough
+│   │       ├── exploit.py  # Concurrent redemption race verifier
 │   │       ├── turbo_intruder.py
-│   │       ├── docker-compose.lab.yml
-│   │       └── app/        # Flask + PostgreSQL + reset worker
+│   │       └── app/        # Flask + PostgreSQL + async promo worker
 │   ├── 12-xxe-injection/
 │   │   ├── xxe-01-file-retrieval/
 │   │   │   ├── README.md   # SVG XXE discovery and remediation walkthrough

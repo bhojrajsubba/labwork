@@ -1,0 +1,255 @@
+{% extends "app_base.html" %}
+{% block title %}Founders’ Circle · Perkwise{% endblock %}
+{% block content %}
+{% set price = snapshot.membership_offer.price_cents %}
+{% set shortfall = price - snapshot.wallet_cents if price > snapshot.wallet_cents else 0 %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> PERKWISE MEMBERSHIP · ONE-TIME UPGRADE</span>
+    <h1>Founders’ Circle</h1>
+    <p>A one-time {{ price|money }} membership funded straight from your Perkwise wallet.</p>
+  </div>
+  <div class="page-head-actions">
+    {% if membership %}
+    <span class="role-badge role-admin">Member</span>
+    {% else %}
+    <span class="role-badge role-agent">Not a member yet</span>
+    {% endif %}
+    <a class="btn btn-ghost" href="{{ url_for('wallet') }}">← Back to wallet</a>
+  </div>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+{% if membership %}
+<section class="compliance-hero">
+  <div class="compliance-hero-copy">
+    <span class="compliance-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.2 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5z" stroke-linejoin="round" /></svg>
+      FOUNDERS’ CIRCLE MEMBER
+    </span>
+    <h2>You’re in the inner circle.</h2>
+    <p>
+      Your membership is active and your wallet has been charged. Here is the
+      Founders’ Circle member token to keep with your Perkwise perks.
+    </p>
+    <div class="flag-box">
+      <code id="flag-value">{{ flag }}</code>
+      <button class="btn btn-navy btn-sm" type="button" data-copy="{{ flag }}">Copy token</button>
+    </div>
+  </div>
+  <div class="compliance-hero-side">
+    <div class="compliance-meta">
+      <span>Membership</span>
+      <strong>{{ membership.name }}</strong>
+    </div>
+    <div class="compliance-meta">
+      <span>Order reference</span>
+      <strong>{{ membership.order_ref }}</strong>
+    </div>
+    <div class="compliance-meta">
+      <span>Joined</span>
+      <strong>{{ membership.purchased_at|fmt_time }}</strong>
+    </div>
+  </div>
+</section>
+
+<div class="dash-grid">
+  <div class="dash-main">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Your membership</h2>
+          <p>This upgrade was paid once from your Perkwise wallet.</p>
+        </div>
+        <span class="status-badge status-confirmed">Active</span>
+      </div>
+      <div class="security-list">
+        <div class="security-row">
+          <div>
+            <strong>Membership tier</strong>
+            <span>{{ membership.name }} · {{ membership.tier }}</span>
+          </div>
+          <span class="status-badge status-confirmed">Enrolled</span>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Amount paid</strong>
+            <span>Deducted atomically from your wallet on {{ membership.purchased_at|fmt_time }}</span>
+          </div>
+          <strong>{{ membership.price_cents|money }}</strong>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Order reference</strong>
+            <span>Keep this reference for your rewards records.</span>
+          </div>
+          <code class="inline-code">{{ membership.order_ref }}</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Member perks</h2>
+          <p>A few extras reserved for the people who joined the circle first.</p>
+        </div>
+      </div>
+      <div class="perk-grid">
+        <div class="perk-card">
+          <span class="perk-icon">✦</span>
+          <strong>Early-access drops</strong>
+          <p>See seasonal promos and partner perks before they reach the public wallet.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-icon">◈</span>
+          <strong>Members-only codes</strong>
+          <p>A rotating shelf of small extras tucked inside your wallet each month.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-icon">◇</span>
+          <strong>Founders’ badge</strong>
+          <p>A quiet little marker on your profile that says you were here early.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="dash-side">
+    <section class="panel membership-mini">
+      <h2>Wallet snapshot</h2>
+      <div class="wallet-balance-line">
+        <strong>{{ snapshot.wallet_cents|money }}</strong>
+        <span>available after joining</span>
+      </div>
+      <p class="muted-copy">Membership price: {{ price|money }} · Ref {{ membership.order_ref }}</p>
+      <a class="btn btn-navy btn-block" href="{{ url_for('wallet') }}">Back to wallet</a>
+    </section>
+    <section class="panel tip-card">
+      <span class="tip-badge">Perk unlocked</span>
+      <p>Your member token above is your proof of membership in this demo workspace. Copy it somewhere safe before you sign out.</p>
+      <a class="text-link" href="{{ url_for('landing') }}#how">Explore Perkwise →</a>
+    </section>
+  </aside>
+</div>
+{% else %}
+<section class="compliance-hero membership-hero">
+  <div class="compliance-hero-copy">
+    <span class="compliance-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.2 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5z" stroke-linejoin="round" /></svg>
+      ONE-TIME MEMBERSHIP
+    </span>
+    <h2>Join the circle for {{ price|money }}.</h2>
+    <p>
+      Founders’ Circle is Perkwise’s one-time upgrade, paid directly from your
+      wallet balance. Fill your wallet with confirmed promo codes, then join
+      whenever you’re ready.
+    </p>
+    <div class="membership-price-row">
+      <strong>{{ price|money }}</strong>
+      <span>one-time · funded from your Perkwise wallet</span>
+    </div>
+  </div>
+  <div class="compliance-hero-side">
+    <div class="compliance-meta">
+      <span>Your wallet balance</span>
+      <strong>{{ snapshot.wallet_cents|money }}</strong>
+    </div>
+    <div class="compliance-meta">
+      <span>Still needed</span>
+      <strong data-membership-shortfall>{% if shortfall > 0 %}{{ shortfall|money }}{% else %}$0.00 — ready to join{% endif %}</strong>
+    </div>
+    <div class="compliance-meta">
+      <span>Membership</span>
+      <strong>Lifetime · one payment</strong>
+    </div>
+  </div>
+</section>
+
+<div class="dash-grid">
+  <div class="dash-main">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>What you unlock</h2>
+          <p>A small, useful upgrade for Perkwise members who like being early.</p>
+        </div>
+        <span class="role-badge role-agent">Founders’ Circle</span>
+      </div>
+      <div class="perk-grid">
+        <div class="perk-card">
+          <span class="perk-icon">✦</span>
+          <strong>Early-access drops</strong>
+          <p>See seasonal promos and partner perks before they reach the public wallet.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-icon">◈</span>
+          <strong>Members-only codes</strong>
+          <p>A rotating shelf of small extras tucked inside your wallet each month.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-icon">◇</span>
+          <strong>Founders’ badge</strong>
+          <p>A quiet little marker on your profile that says you were here early.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel purchase-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Join Founders’ Circle</h2>
+          <p>One click, paid from your wallet. If the balance is short, Perkwise declines the purchase — no partial charges.</p>
+        </div>
+      </div>
+      <div class="alert" data-flash hidden role="status" aria-live="polite"></div>
+      <div class="purchase-row">
+        <div class="purchase-summary">
+          <span>Membership price</span>
+          <strong>{{ price|money }}</strong>
+          <span class="purchase-wallet">Wallet balance: <strong>{{ snapshot.wallet_cents|money }}</strong></span>
+        </div>
+        <form method="post" action="{{ url_for('membership_purchase_form') }}" data-membership-form>
+          <button type="submit" class="btn btn-coral btn-lg" data-membership-purchase>Join Founders’ Circle — {{ price|money }}</button>
+        </form>
+      </div>
+      <p class="purchase-note">
+        {% if shortfall > 0 %}
+        You need <strong>{{ shortfall|money }}</strong> more in your wallet before the purchase can complete. Redeem a promo code in your wallet first.
+        {% else %}
+        Your wallet has enough for this purchase. Joining will deduct <strong>{{ price|money }}</strong> and leave <strong>{{ (snapshot.wallet_cents - price)|money }}</strong>.
+        {% endif %}
+      </p>
+    </section>
+  </div>
+
+  <aside class="dash-side">
+    <section class="panel membership-mini">
+      <h2>Wallet progress</h2>
+      <div class="wallet-balance-line">
+        <strong>{{ snapshot.wallet_cents|money }}</strong>
+        <span>of {{ price|money }} membership</span>
+      </div>
+      <div class="wallet-progress">
+        <div class="progress-track">
+          <span class="progress-fill" style="width: {{ snapshot.membership_progress_pct }}%"></span>
+        </div>
+        <p class="progress-note">
+          {% if shortfall > 0 %}You’re {{ shortfall|money }} away from joining.{% else %}You’re ready to join Founders’ Circle.{% endif %}
+        </p>
+      </div>
+      <a class="btn btn-navy btn-block" href="{{ url_for('wallet') }}">Redeem a promo code</a>
+    </section>
+
+    <section class="panel tip-card">
+      <span class="tip-badge">How it works</span>
+      <p>Your wallet is funded only by confirmed promo redemptions. Once the balance reaches {{ price|money }}, buying a membership debits the wallet in a single atomic step.</p>
+      <a class="text-link" href="{{ url_for('landing') }}#how">See the full flow →</a>
+    </section>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}

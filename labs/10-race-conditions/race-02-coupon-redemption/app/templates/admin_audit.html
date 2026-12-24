@@ -1,0 +1,267 @@
+{% extends "app_base.html" %}
+{% block title %}Rewards audit · Perkwise{% endblock %}
+{% block content %}
+{% set in_flight = counts.pending + counts.processing %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> ADMIN · RESTRICTED</span>
+    <h1>Rewards audit</h1>
+    <p>Coupon invariants, the full redemption ledger, and background worker health for {{ workspace_name }}.</p>
+  </div>
+  <div class="page-head-actions">
+    <span class="role-badge role-admin">Admin only</span>
+    <a class="btn btn-ghost" href="{{ url_for('admin_audit') }}">Refresh audit</a>
+  </div>
+</div>
+
+{% if coupon and coupon.invariant_broken %}
+<div class="alert alert-error integrity-alert">
+  <strong>Single-use invariant broken.</strong>
+  {{ counts.confirmed }} confirmed redemption{{ '' if counts.confirmed == 1 else 's' }} and
+  {{ coupon.used_count }} consumed use{{ '' if coupon.used_count == 1 else 's' }}
+  against a <code>max_uses</code> of {{ coupon.max_uses }}.
+</div>
+{% endif %}
+
+<section class="compliance-hero">
+  <div class="compliance-hero-copy">
+    <span class="compliance-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 018 0v3" stroke-linecap="round" /></svg>
+      COUPON INTEGRITY
+    </span>
+    <h2>{{ coupon.code if coupon else coupon_code }} · {{ coupon.title if coupon else 'Welcome bonus' }}</h2>
+    <p>
+      {{ coupon.description if coupon else 'Welcome bonus for new Perkwise members.' }}
+      Every redemption is queued by the app and finalized by the async promo-review worker.
+    </p>
+    <div class="audit-ratio">
+      <div>
+        <strong>{{ coupon.used_count if coupon else 0 }}</strong>
+        <span>uses consumed</span>
+      </div>
+      <span class="audit-ratio-sep">/</span>
+      <div>
+        <strong>{{ coupon.max_uses if coupon else 1 }}</strong>
+        <span>uses allowed</span>
+      </div>
+      <span class="audit-ratio-badge {% if coupon and coupon.invariant_broken %}is-broken{% else %}is-ok{% endif %}">
+        {% if coupon and coupon.invariant_broken %}Invariant broken{% else %}Invariant intact{% endif %}
+      </span>
+    </div>
+  </div>
+  <div class="compliance-hero-side">
+    <div class="compliance-meta">
+      <span>Code</span>
+      <strong>{{ coupon.code if coupon else coupon_code }}</strong>
+    </div>
+    <div class="compliance-meta">
+      <span>Credit value</span>
+      <strong>{{ coupon.value_cents|money if coupon else '$50.00' }}</strong>
+    </div>
+    <div class="compliance-meta">
+      <span>Confirmed ledger rows</span>
+      <strong>{{ coupon.confirmed_count if coupon else 0 }}</strong>
+    </div>
+  </div>
+</section>
+
+<section class="stat-grid" aria-label="Audit stats">
+  <article class="stat-card-lg">
+    <div class="stat-card-top">
+      <span class="stat-chip">Confirmed</span>
+      <span class="stat-icon-wrap stat-icon-wrap--teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.2 4.2L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+    </div>
+    <strong class="stat-value">{{ counts.confirmed }}</strong>
+    <span class="stat-label">Confirmed redemptions</span>
+    <span class="stat-trend">{{ counts.total }} total ledger rows</span>
+  </article>
+  <article class="stat-card-lg">
+    <div class="stat-card-top">
+      <span class="stat-chip">Rejected</span>
+      <span class="stat-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" /><path d="M9 9l6 6M15 9l-6 6" stroke-linecap="round" /></svg>
+      </span>
+    </div>
+    <strong class="stat-value">{{ counts.rejected }}</strong>
+    <span class="stat-label">Rejected redemptions</span>
+    <span class="stat-trend">Ineligible or duplicate attempts</span>
+  </article>
+  <article class="stat-card-lg">
+    <div class="stat-card-top">
+      <span class="stat-chip">In flight</span>
+      <span class="stat-icon-wrap stat-icon-wrap--amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+    </div>
+    <strong class="stat-value">{{ in_flight }}</strong>
+    <span class="stat-label">Pending &amp; processing</span>
+    <span class="stat-trend">{{ counts.pending }} pending · {{ counts.processing }} processing</span>
+  </article>
+  <article class="stat-card-lg">
+    <div class="stat-card-top">
+      <span class="stat-chip">Members</span>
+      <span class="stat-icon-wrap stat-icon-wrap--violet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.2 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5z" stroke-linejoin="round" /></svg>
+      </span>
+    </div>
+    <strong class="stat-value">{{ membership_count }}</strong>
+    <span class="stat-label">Founders’ Circle members</span>
+    <span class="stat-trend">{{ membership_price_cents|money }} one-time membership</span>
+  </article>
+</section>
+
+<div class="dash-grid">
+  <div class="dash-main">
+    <section class="panel ticket-panel">
+      <div class="panel-head audit-ledger-head">
+        <div>
+          <h2>Redemption ledger</h2>
+          <p>All queued coupon redemption jobs, newest first, with their worker outcome and reason.</p>
+        </div>
+        <span class="muted-copy">{{ counts.total }} record{{ '' if counts.total == 1 else 's' }}</span>
+      </div>
+      {% if redemptions %}
+      <div class="table-wrap">
+        <table class="ticket-table audit-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Member</th>
+              <th>Code</th>
+              <th>Amount</th>
+              <th>Requested</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in redemptions %}
+            <tr data-status="{{ item.status }}">
+              <td><span class="status-badge status-{{ item.status }}">{{ item.status|capitalize }}</span></td>
+              <td>
+                <div class="table-ticket">
+                  <strong>{{ item.name }}</strong>
+                  <span>{{ item.email }}</span>
+                </div>
+              </td>
+              <td>
+                <div class="table-ticket">
+                  <strong>{{ item.code }}</strong>
+                  <span>#{{ item.id }}</span>
+                </div>
+              </td>
+              <td><strong>+{{ item.amount_cents|money }}</strong></td>
+              <td><span class="audit-time">{{ item.created_at|fmt_time }}</span></td>
+              <td>
+                {% if item.reason %}
+                <span class="audit-reason">{{ item.reason|replace('_', ' ') }}</span>
+                {% elif item.status in ['pending', 'processing'] %}
+                <span class="audit-reason audit-reason--waiting">Waiting for promo review</span>
+                {% else %}
+                <span class="audit-reason audit-reason--ok">Wallet credited · {{ item.processed_at|fmt_time }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✦</span>
+        <strong>No redemptions yet</strong>
+        <p>The ledger will fill as members redeem promo codes in their wallet.</p>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="dash-side">
+    <section class="panel worker-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Promo worker</h2>
+          <p>Background consumer for the <code>coupon_jobs</code> queue.</p>
+        </div>
+        <span class="status-badge {% if worker_ready %}status-confirmed{% else %}status-rejected{% endif %}">
+          {% if worker_ready %}Online{% else %}Not ready{% endif %}
+        </span>
+      </div>
+      {% if worker %}
+      <div class="security-list">
+        <div class="security-row">
+          <div>
+            <strong>Worker status</strong>
+            <span>Heartbeat must be fresh within 5 seconds.</span>
+          </div>
+          <span class="worker-state worker-state--{{ worker.status }}">{{ worker.status }}</span>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Process ID</strong>
+            <span>Container process serving the queue.</span>
+          </div>
+          <code class="inline-code">{{ worker.pid }}</code>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Last heartbeat</strong>
+            <span>{{ worker.last_seen_age_seconds }}s ago · {{ worker.last_seen }}</span>
+          </div>
+          <span class="heartbeat-dot {% if worker.ready %}is-live{% endif %}"></span>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Jobs processed</strong>
+            <span>Completed coupon redemptions since this worker started.</span>
+          </div>
+          <strong>{{ worker.processed_jobs }}</strong>
+        </div>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">!</span>
+        <strong>No worker state</strong>
+        <p>The promo worker has not written a heartbeat yet.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Coupon snapshot</h2>
+      <div class="security-list">
+        <div class="security-row">
+          <div>
+            <strong>{{ coupon.code if coupon else coupon_code }}</strong>
+            <span>{{ coupon.title if coupon else 'Welcome bonus' }}</span>
+          </div>
+          <span class="status-badge {% if coupon and coupon.active %}status-confirmed{% else %}status-rejected{% endif %}">
+            {{ 'Active' if coupon and coupon.active else 'Inactive' }}
+          </span>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Used / allowed</strong>
+            <span>Coupon counter versus single-use cap.</span>
+          </div>
+          <strong>{{ coupon.used_count if coupon else 0 }} / {{ coupon.max_uses if coupon else 1 }}</strong>
+        </div>
+        <div class="security-row">
+          <div>
+            <strong>Confirmed rows</strong>
+            <span>Redemptions marked confirmed in the ledger.</span>
+          </div>
+          <strong>{{ counts.confirmed }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel tip-card">
+      <span class="tip-badge">Admin tip</span>
+      <p>The promo worker has {{ worker_concurrency }} concurrent review slots with a {{ review_delay_ms }} ms promo-review delay. If several jobs read the same coupon snapshot before any of them settles, this ledger is where the over-redemption becomes visible.</p>
+      <a class="text-link" href="{{ url_for('wallet') }}">Open your member wallet →</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

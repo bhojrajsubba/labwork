@@ -1,0 +1,66 @@
+<aside class="sidebar" id="sidebar">
+  <a class="brand brand-light sidebar-brand" href="{{ url_for('wallet') }}">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M9 6h8.5a6.5 6.5 0 010 13H14v7H9V6zm5 5v3h3.2a1.5 1.5 0 000-3H14z" fill="currentColor"/></svg>
+    </span>
+    <span>Perk<span class="brand-accent">wise</span></span>
+  </a>
+
+  <div class="workspace-pill">
+    <span class="workspace-avatar">PR</span>
+    <div>
+      <strong>{{ workspace_name }}</strong>
+      <span>Member wallet · {{ workspace_domain }}</span>
+    </div>
+  </div>
+
+  <nav class="side-nav" aria-label="Perkwise">
+    <span class="side-label">Rewards</span>
+
+    <a class="side-link {% if request.path == '/wallet' %}is-active{% endif %}" href="{{ url_for('wallet') }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3.5" y="6" width="17" height="13" rx="2.5" />
+        <path d="M3.5 10h17M15.5 14.5h2" stroke-linecap="round" />
+      </svg>
+      <span>My wallet</span>
+    </a>
+
+    <a class="side-link {% if request.path == '/membership' %}is-active{% endif %}" href="{{ url_for('membership_page') }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3.5l2.6 5.2 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5z" stroke-linejoin="round" />
+      </svg>
+      <span>Founders' Circle</span>
+    </a>
+
+    <span class="side-label side-label-spaced">Operations</span>
+
+    <a class="side-link {% if request.path.startswith('/admin') %}is-active{% endif %}" href="{{ url_for('admin_audit') }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3.5l7 2.6v5.4c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6.1l7-2.6z" stroke-linejoin="round" />
+        <path d="M9.5 12l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Rewards audit</span>
+      {% if current_user.role != 'admin' %}<span class="side-lock" title="Admin only" aria-label="Admin only">Admin</span>{% endif %}
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <a class="sidebar-help" href="{{ url_for('landing') }}#how">
+      <span class="help-icon">?</span>
+      <span>How Perkwise works</span>
+    </a>
+    <div class="sidebar-user">
+      <span class="avatar avatar-sm" style="background: {{ current_user.avatar_color }}">{{ current_user.name|initials }}</span>
+      <div>
+        <strong>{{ current_user.name }}</strong>
+        <span>{{ current_user.role|capitalize }}</span>
+      </div>
+      <a class="sidebar-logout" href="{{ url_for('logout') }}" title="Sign out" aria-label="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 8V5.5A1.5 1.5 0 0012.5 4h-7A1.5 1.5 0 004 5.5v13A1.5 1.5 0 005.5 20h7a1.5 1.5 0 001.5-1.5V16" stroke-linecap="round" />
+          <path d="M9 12h11m0 0l-3.5-3.5M20 12l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,212 @@
+{% extends "public_base.html" %}
+{% block title %}Perkwise — Rewards that feel like a perk{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> THE REWARDS WALLET FOR EVERYDAY PERKS</span>
+    <h1>Rewards that feel like a <em>perk.</em></h1>
+    <p class="hero-lead">
+      Perkwise turns promo codes, welcome bonuses, and membership perks into one
+      calm wallet — so your next reward is easy to find, easy to spend, and
+      always yours.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-coral btn-lg" href="{{ url_for('login') }}">Open the live demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+    </div>
+    <div class="hero-trust">
+      <div class="avatar-stack" aria-hidden="true">
+        <span style="background:#ff8a65">JP</span>
+        <span style="background:#0f8b8d">DW</span>
+        <span style="background:#6c63a8">AL</span>
+        <span style="background:#f2a541">MK</span>
+      </div>
+      <p><strong>1,200+ happy members</strong><br />turn small codes into real perks with Perkwise.</p>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="orbit-ring orbit-ring--one"></div>
+    <div class="orbit-ring orbit-ring--two"></div>
+    <div class="float-card ticket-card-main">
+      <div class="ticket-card-top">
+        <span class="mini-brand"><span class="mini-logo">P</span> Perkwise wallet</span>
+        <span class="status-badge status-confirmed">Ready</span>
+      </div>
+      <p class="ticket-card-kicker">Welcome bonus · WELCOME50</p>
+      <h3>$50.00 wallet credit</h3>
+      <p class="ticket-card-text">“Your welcome promo landed. One more perk and you’re halfway to Founders’ Circle.”</p>
+      <div class="ticket-card-footer">
+        <span class="avatar avatar-sm" style="background:#0f8b8d">JP</span>
+        <span>Jamie Park</span>
+        <span class="dot-sep">•</span>
+        <span>Perkwise member</span>
+        <span class="ticket-card-assignee">Wallet</span>
+      </div>
+    </div>
+    <div class="float-card stat-card stat-card--reply">
+      <span class="stat-icon">✦</span>
+      <div>
+        <strong>$50</strong>
+        <span>welcome bonus</span>
+      </div>
+    </div>
+    <div class="float-card stat-card stat-card--csat">
+      <div class="csat-ring"><span>100</span></div>
+      <div>
+        <strong>Founders’ Circle</strong>
+        <span>$120 membership</span>
+      </div>
+    </div>
+    <div class="float-card snippet-card">
+      <div class="snippet-avatar" style="background:#ff5a36">DW</div>
+      <div class="snippet-bubble">
+        <strong>Perkwise Rewards</strong>
+        <p>“A promo code should feel like a gift, not a support ticket.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logo-strip" id="members">
+  <span>Trusted by members who love a good perk</span>
+  <div class="logo-row">
+    <strong>northstar</strong>
+    <strong>Fieldnote</strong>
+    <strong>lumenmail</strong>
+    <strong>papertrail</strong>
+    <strong>kestrel club</strong>
+  </div>
+</section>
+
+<section class="features-section" id="rewards">
+  <div class="section-head">
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> BUILT FOR EVERYDAY PERKS</span>
+    <h2>Everything you need to enjoy the rewards you earn.</h2>
+    <p>One clear wallet, honest promo reviews, and a membership that feels worth unlocking.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card feature-card--coral">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="6" width="17" height="13" rx="2.5" /><path d="M3.5 10h17M15.5 14.5h2" stroke-linecap="round" /></svg>
+      </div>
+      <h3>One honest wallet</h3>
+      <p>Every credit, promo review, and membership purchase lands in one balance you can check any time — no spreadsheets, no mystery points.</p>
+      <span class="feature-link">Explore the wallet →</span>
+    </article>
+    <article class="feature-card feature-card--teal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5V6a1.5 1.5 0 011.5-1.5h13A1.5 1.5 0 0120 6v1.5M4 7.5h16v10.5A1.5 1.5 0 0118.5 19h-13A1.5 1.5 0 014 17.5V7.5Z" stroke-linejoin="round" /><path d="M9 12.5h6M9 15.5h3.5" stroke-linecap="round" /></svg>
+      </div>
+      <h3>Promo codes, reviewed fast</h3>
+      <p>Drop in a code and our promo desk checks it in the background. You can watch each redemption move from pending to confirmed in real time.</p>
+      <span class="feature-link">Apply a code →</span>
+    </article>
+    <article class="feature-card feature-card--navy">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.2 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5z" stroke-linejoin="round" /></svg>
+      </div>
+      <h3>A circle worth joining</h3>
+      <p>Founders’ Circle is a one-time $120 upgrade funded straight from your wallet. It unlocks the inner circle and a few perks we’re rather proud of.</p>
+      <span class="feature-link">See membership →</span>
+    </article>
+  </div>
+</section>
+
+<section class="workflow-section" id="how">
+  <div class="workflow-copy">
+    <span class="eyebrow eyebrow--cream"><span class="eyebrow-dot"></span> HOW IT FLOWS</span>
+    <h2>From “I have a code” to “it’s in my wallet” in one calm flow.</h2>
+    <p>
+      Perkwise keeps every promo review visible. You always know what is
+      pending, what landed, and what is ready to spend on your next perk.
+    </p>
+    <ol class="workflow-steps">
+      <li>
+        <span class="step-number">01</span>
+        <div>
+          <strong>Apply your promo code.</strong>
+          <span>WELCOME50 goes straight into the promo-review queue — no page reload required.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-number">02</span>
+        <div>
+          <strong>Watch the review land.</strong>
+          <span>Each redemption moves through pending and processing to confirmed right in your wallet.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-number">03</span>
+        <div>
+          <strong>Spend it on something better.</strong>
+          <span>Once your balance reaches $120, join Founders’ Circle and unlock the inner circle.</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <div class="workflow-visual" aria-hidden="true">
+    <div class="inbox-preview">
+      <div class="inbox-preview-head">
+        <span class="inbox-dot"></span>
+        <strong>Your wallet activity</strong>
+        <span>Live</span>
+      </div>
+      <div class="preview-row preview-row--active">
+        <span class="status-badge status-confirmed">Confirmed</span>
+        <div>
+          <strong>Welcome bonus · WELCOME50</strong>
+          <span>+$50.00 to wallet · just now</span>
+        </div>
+        <span class="avatar avatar-xs" style="background:#0f8b8d">JP</span>
+      </div>
+      <div class="preview-row">
+        <span class="status-badge status-processing">Processing</span>
+        <div>
+          <strong>Summer promo · SUNNY10</strong>
+          <span>+$10.00 · in promo review</span>
+        </div>
+        <span class="avatar avatar-xs" style="background:#f2a541">JP</span>
+      </div>
+      <div class="preview-row">
+        <span class="status-badge status-pending">Pending</span>
+        <div>
+          <strong>Birthday perk · BDAY25</strong>
+          <span>+$25.00 · waiting for review</span>
+        </div>
+        <span class="avatar avatar-xs" style="background:#6c63a8">JP</span>
+      </div>
+      <div class="inbox-preview-foot">
+        <div class="pulse-bars">
+          <span style="height:35%"></span><span style="height:55%"></span><span style="height:43%"></span><span style="height:72%"></span><span style="height:60%"></span><span style="height:88%"></span><span style="height:66%"></span>
+        </div>
+        <span>Wallet balance <strong>$85.00</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="security-band" id="security">
+  <div>
+    <span class="eyebrow eyebrow--cream"><span class="eyebrow-dot"></span> PERKS WITH GUARDRAILS</span>
+    <h2>Good rewards need good guardrails.</h2>
+    <p>Single-use codes, atomic wallet purchases, and an admin-only audit room keep the perks flowing — and keep every promise a promo makes.</p>
+  </div>
+  <div class="security-pills">
+    <span>Single-use codes</span>
+    <span>Atomic membership purchases</span>
+    <span>Role-based audit access</span>
+    <span>Live redemption status</span>
+  </div>
+</section>
+
+<section class="cta-band" id="membership">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> READY WHEN YOU ARE</span>
+    <h2>Your next perk is already waiting.</h2>
+    <p>Open the Perkwise demo wallet and see how a single promo code can change your whole membership story.</p>
+  </div>
+  <a class="btn btn-coral btn-lg" href="{{ url_for('login') }}">Sign in to the demo <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

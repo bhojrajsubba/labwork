@@ -1,0 +1,186 @@
+{% extends "app_base.html" %}
+{% block title %}My wallet · Perkwise{% endblock %}
+{% block content %}
+{% set coupon = snapshot.coupon %}
+{% set counts = snapshot.counts %}
+{% set membership = snapshot.membership %}
+{% set price = snapshot.membership_offer.price_cents %}
+{% set in_review = counts.pending + counts.processing %}
+{% set shortfall = price - snapshot.wallet_cents if price > snapshot.wallet_cents else 0 %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow eyebrow--coral"><span class="eyebrow-dot"></span> REWARDS WALLET · {{ workspace_domain|upper }}</span>
+    <h1>Welcome back, {{ current_user.name.split()[0] }}</h1>
+    <p>Apply a promo code and watch your balance update as the rewards desk finishes its review.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('landing') }}#how">How it works</a>
+    <a class="btn btn-coral" href="{{ url_for('membership_page') }}">Founders’ Circle <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+<div class="alert" data-flash hidden role="status" aria-live="polite"></div>
+
+<div data-wallet-live data-membership-price="{{ price }}">
+  <section class="stat-grid" aria-label="Wallet stats">
+    <article class="stat-card-lg stat-card-lg--coral">
+      <div class="stat-card-top">
+        <span class="stat-chip">Your balance</span>
+        <span class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="6" width="17" height="13" rx="2.5" /><path d="M3.5 10h17M15.5 14.5h2" stroke-linecap="round" /></svg>
+        </span>
+      </div>
+      <strong class="stat-value" data-wallet-balance>{{ snapshot.wallet_cents|money }}</strong>
+      <span class="stat-label">Available wallet credit</span>
+      <span class="stat-trend">Funded by confirmed promo codes</span>
+    </article>
+    <article class="stat-card-lg">
+      <div class="stat-card-top">
+        <span class="stat-chip">Promo code</span>
+        <span class="stat-icon-wrap stat-icon-wrap--teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5V6a1.5 1.5 0 011.5-1.5h13A1.5 1.5 0 0120 6v1.5M4 7.5h16v10.5A1.5 1.5 0 0118.5 19h-13A1.5 1.5 0 014 17.5V7.5Z" stroke-linejoin="round" /><path d="M9 12.5h6" stroke-linecap="round" /></svg>
+        </span>
+      </div>
+      <strong class="stat-value"><span data-coupon-used>{{ coupon.used_count if coupon else 0 }}</span> <span class="stat-value-muted">/ {{ coupon.max_uses if coupon else 1 }}</span></strong>
+      <span class="stat-label">Uses consumed on {{ coupon.code if coupon else coupon_code }}</span>
+      <span class="stat-trend"><span data-coupon-confirmed>{{ coupon.confirmed_count if coupon else 0 }}</span> confirmed redemption{{ '' if coupon and coupon.confirmed_count == 1 else 's' }}</span>
+    </article>
+    <article class="stat-card-lg">
+      <div class="stat-card-top">
+        <span class="stat-chip">In review</span>
+        <span class="stat-icon-wrap stat-icon-wrap--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      </div>
+      <strong class="stat-value" data-review-count>{{ in_review }}</strong>
+      <span class="stat-label">Redemptions in the promo queue</span>
+      <span class="stat-trend" data-review-detail>{{ counts.pending }} pending · {{ counts.processing }} processing</span>
+    </article>
+    <article class="stat-card-lg">
+      <div class="stat-card-top">
+        <span class="stat-chip">Membership</span>
+        <span class="stat-icon-wrap stat-icon-wrap--violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.2 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5z" stroke-linejoin="round" /></svg>
+        </span>
+      </div>
+      <strong class="stat-value" data-membership-state>{% if membership %}Member{% else %}Not yet{% endif %}</strong>
+      <span class="stat-label">{{ membership.name if membership else membership_name }}</span>
+      <span class="stat-trend">{% if membership %}Order {{ membership.order_ref }}{% else %}{{ price|money }} one-time upgrade{% endif %}</span>
+    </article>
+  </section>
+
+  <div class="dash-grid">
+    <div class="dash-main">
+      <section class="panel redeem-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Redeem a promo code</h2>
+            <p>Our rewards desk reviews every code asynchronously. Keep this tab open to watch the status change.</p>
+          </div>
+          <span class="live-pill"><span class="live-dot"></span> Live</span>
+        </div>
+
+        <form class="redeem-form" method="post" action="{{ url_for('wallet_redeem_form') }}" data-redeem-form>
+          <label class="field redeem-field">
+            <span>Promo code</span>
+            <input type="text" name="code" placeholder="{{ coupon.code if coupon else coupon_code }}" value="" autocomplete="off" spellcheck="false" data-redeem-input required />
+          </label>
+          <button class="btn btn-coral" type="submit" data-redeem-submit>Apply code</button>
+        </form>
+
+        <div class="promo-ticket">
+          <div class="promo-ticket-main">
+            <span class="promo-tag">FEATURED CODE</span>
+            <strong>{{ coupon.code if coupon else coupon_code }}</strong>
+            <p>{{ coupon.description if coupon else 'Welcome bonus for new Perkwise members.' }}</p>
+          </div>
+          <div class="promo-ticket-side">
+            <strong>{{ coupon.value_cents|money if coupon else '$50.00' }}</strong>
+            <span>{{ coupon.max_uses if coupon else 1 }} use{{ '' if coupon and coupon.max_uses == 1 else 's' }} per code</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Redemption activity</h2>
+            <p>Every review appears here as soon as the code is accepted into the queue.</p>
+          </div>
+          <div class="activity-counts" aria-label="Redemption counts">
+            <span class="count-pill count-pill--pending"><strong data-count-pending>{{ counts.pending }}</strong> pending</span>
+            <span class="count-pill count-pill--processing"><strong data-count-processing>{{ counts.processing }}</strong> processing</span>
+            <span class="count-pill count-pill--confirmed"><strong data-count-confirmed>{{ counts.confirmed }}</strong> confirmed</span>
+            <span class="count-pill count-pill--rejected"><strong data-count-rejected>{{ counts.rejected }}</strong> rejected</span>
+          </div>
+        </div>
+        <div class="redeem-list" data-redemption-list>
+          {% for item in snapshot.redemptions %}
+          <article class="redeem-row" data-redemption-id="{{ item.id }}">
+            <span class="status-badge status-{{ item.status }}">{{ item.status|capitalize }}</span>
+            <div class="redeem-row-main">
+              <strong>{{ item.code }} <span class="redeem-amount">+{{ item.amount_cents|money }}</span></strong>
+              <span>#{{ item.id }} · requested {{ item.created_at|fmt_time }}{% if item.processed_at %} · finished {{ item.processed_at|fmt_time }}{% endif %}</span>
+              {% if item.reason %}
+              <span class="redeem-reason">{{ item.reason|replace('_', ' ') }}</span>
+              {% elif item.status in ['pending', 'processing'] %}
+              <span class="redeem-reason">Promo review in progress…</span>
+              {% endif %}
+            </div>
+          </article>
+          {% else %}
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <strong>No redemptions yet</strong>
+            <p>Apply <code>{{ coupon.code if coupon else coupon_code }}</code> above and watch the promo review land here.</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="dash-side">
+      <section class="panel membership-mini">
+        <div class="panel-head">
+          <div>
+            <h2>{{ membership_name }}</h2>
+            <p>One-time membership · {{ price|money }}</p>
+          </div>
+          {% if membership %}<span class="status-badge status-confirmed">Member</span>{% endif %}
+        </div>
+        <div class="wallet-progress">
+          <div class="wallet-progress-head">
+            <span>Wallet progress</span>
+            <strong data-progress-label>{{ snapshot.wallet_cents|money }} / {{ price|money }}</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Wallet progress toward membership" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ snapshot.membership_progress_pct }}">
+            <span class="progress-fill" data-progress-bar style="width: {{ snapshot.membership_progress_pct }}%"></span>
+          </div>
+          <p class="progress-note" data-progress-note>
+            {% if membership %}You’re in. Enjoy the circle.{% elif shortfall > 0 %}You’re {{ shortfall|money }} away from joining.{% else %}You have enough in your wallet to join!{% endif %}
+          </p>
+        </div>
+        <a class="btn {% if membership %}btn-navy{% else %}btn-coral{% endif %} btn-block" href="{{ url_for('membership_page') }}">
+          {% if membership %}View your membership{% else %}Explore Founders’ Circle{% endif %}
+        </a>
+      </section>
+
+      <section class="panel quick-links">
+        <h2>Wallet shortcuts</h2>
+        <a href="{{ url_for('membership_page') }}"><span>Founders’ Circle membership</span><span aria-hidden="true">→</span></a>
+        <a href="{{ url_for('landing') }}#how"><span>How promo review works</span><span aria-hidden="true">→</span></a>
+        <a href="{{ url_for('logout') }}"><span>Sign out of the demo</span><span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="panel tip-card">
+        <span class="tip-badge">Good to know</span>
+        <p>Every promo code is meant to be single-use. A redemption moves from pending to processing, then to confirmed once the rewards desk finishes its review.</p>
+        <a class="text-link" href="{{ url_for('membership_page') }}">See what’s waiting in the circle →</a>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

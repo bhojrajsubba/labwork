@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Perkwise{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a36'/%3E%3Cpath d='M20 18h16a10 10 0 010 20h-6v8h-10V18zm10 9v3h6a1.5 1.5 0 000-3h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="public-page {% block body_class %}{% endblock %}">
+  <header class="public-nav">
+    <a class="brand brand--public" href="{{ url_for('landing') }}" aria-label="Perkwise home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M9 6h8.5a6.5 6.5 0 010 13H14v7H9V6zm5 5v3h3.2a1.5 1.5 0 000-3H14z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">Perk<span>wise</span></span>
+    </a>
+    <nav class="public-nav-links" aria-label="Primary">
+      <a href="#rewards">Rewards</a>
+      <a href="#how">How it works</a>
+      <a href="#membership">Membership</a>
+      <a href="#security">Security</a>
+    </nav>
+    <div class="public-nav-actions">
+      {% if current_user %}
+        <a class="nav-text" href="{{ url_for('wallet') }}">Open wallet</a>
+        <span class="nav-avatar" style="background: {{ current_user.avatar_color }}">{{ current_user.name|initials }}</span>
+      {% else %}
+        <a class="nav-text" href="{{ url_for('login') }}">Sign in</a>
+        <a class="btn btn-dark btn-sm" href="{{ url_for('login') }}">Open the demo</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="public-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="public-footer">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--small" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M9 6h8.5a6.5 6.5 0 010 13H14v7H9V6zm5 5v3h3.2a1.5 1.5 0 000-3H14z" fill="currentColor"/></svg>
+      </span>
+      <span>Perkwise</span>
+    </div>
+    <p>Rewards that feel like a perk — one wallet, simple codes, better perks.</p>
+    <div class="footer-links">
+      <span>© 2026 Perkwise, Inc.</span>
+      <a href="#security">Security</a>
+      <a href="#rewards">Rewards</a>
+      <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </footer>
+</body>
+</html>
