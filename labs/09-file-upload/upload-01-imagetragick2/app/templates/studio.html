@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Studio — {{ app_name }}{% endblock %}
+{% block body_class %}studio-page{% endblock %}
+
+{% block content %}
+<div class="studio-shell">
+  <div class="studio-heading">
+    <div>
+      <span class="eyebrow">Member studio</span>
+      <h1>{{ current_user.name.split(' ')[0] }}'s studio</h1>
+      <p>Add a frame below and Frameflow will prepare a review-ready PNG preview.</p>
+    </div>
+    <div class="studio-heading-meta">
+      <span class="pill pill--moss">{{ current_user.title }}</span>
+      <span class="pill pill--muted">{{ workspace_name }}</span>
+    </div>
+  </div>
+
+  {% if error_message %}
+    <div class="alert alert--error" role="alert">{{ error_message }}</div>
+  {% endif %}
+
+  {% if uploaded_record %}
+    <article class="result-card {% if uploaded_record.status == 'ready' %}result-card--ready{% else %}result-card--failed{% endif %}">
+      <div class="result-head">
+        <span class="eyebrow">Latest upload</span>
+        <span class="status-badge status-badge--{{ uploaded_record.status }}">{{ uploaded_record.status }}</span>
+      </div>
+      {% if uploaded_record.status == 'ready' and uploaded_record.preview_url %}
+        <a class="result-preview" href="{{ uploaded_record.preview_url }}" target="_blank" rel="noopener" title="Open full preview">
+          <img src="{{ uploaded_record.preview_url }}" alt="Preview of {{ uploaded_record.filename }}" />
+        </a>
+      {% else %}
+        <div class="result-preview result-preview--failed">
+          <span class="result-preview-icon" aria-hidden="true">!</span>
+          <strong>Preview could not be generated</strong>
+          <span>The original file was kept in your upload directory.</span>
+        </div>
+      {% endif %}
+      <div class="result-meta">
+        <div class="result-meta-row">
+          <strong>{{ uploaded_record.filename }}</strong>
+          <span>{{ uploaded_record.size|filesizeformat }} · {{ '%.0f'|format(uploaded_record.duration_ms or 0) }} ms</span>
+        </div>
+        <code class="path-line">{{ uploaded_record.stored_path }}</code>
+        {% if uploaded_record.error %}
+          <p class="result-error">{{ uploaded_record.error }}</p>
+        {% endif %}
+        {% if uploaded_record.status == 'ready' and uploaded_record.preview_url %}
+          <a class="text-link" href="{{ uploaded_record.preview_url }}" target="_blank" rel="noopener">Open preview PNG →</a>
+        {% endif %}
+      </div>
+    </article>
+  {% endif %}
+
+  <div class="studio-grid">
+    <aside class="upload-panel">
+      <div class="panel-heading">
+        <span class="eyebrow">New frame</span>
+        <h2>Upload an image</h2>
+        <p>Originals are stored under your member directory and processed as-is.</p>
+      </div>
+
+      <form class="upload-form" method="post" action="{{ url_for('upload_form') }}" enctype="multipart/form-data">
+        <label class="dropzone" for="image-input">
+          <input id="image-input" type="file" name="image" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" required />
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="9" cy="10" r="1.8" fill="currentColor"/>
+              <path d="M5.5 17l4.2-4.2 3.1 3.1 2.2-2.2 3.5 3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <strong>Drop a frame here, or click to browse</strong>
+          <span class="dropzone-hint">JPG, PNG, GIF, or WebP · up to {{ max_upload_mb }} MB</span>
+          <span class="dropzone-file" id="selected-file">No file selected yet</span>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">Upload &amp; build preview</button>
+      </form>
+
+      <div class="side-note">
+        <span class="side-note-title">Working with scripts?</span>
+        <p>
+          Members can also upload through <code>POST /api/uploads</code> using the
+          multipart field <code>image</code>, then list frames with
+          <code>GET /api/uploads</code>.
+        </p>
+      </div>
+    </aside>
+
+    <section class="library-panel" aria-label="Your uploads">
+      <div class="panel-heading panel-heading--row">
+        <div>
+          <span class="eyebrow">Library</span>
+          <h2>Your frames</h2>
+        </div>
+        <span class="pill pill--muted">{{ uploads|length }} uploaded</span>
+      </div>
+
+      {% if uploads %}
+        <div class="upload-list">
+          {% for upload in uploads %}
+            <article class="upload-item">
+              <div class="upload-thumb">
+                {% if upload.status == 'ready' and upload.preview_url %}
+                  <a href="{{ upload.preview_url }}" target="_blank" rel="noopener" title="Open preview">
+                    <img src="{{ upload.preview_url }}" alt="Preview of {{ upload.filename }}" loading="lazy" />
+                  </a>
+                {% else %}
+                  <span class="upload-thumb-fallback" aria-hidden="true">×</span>
+                {% endif %}
+              </div>
+              <div class="upload-body">
+                <div class="upload-topline">
+                  <strong class="upload-name">{{ upload.filename }}</strong>
+                  <span class="status-badge status-badge--{{ upload.status }}">{{ upload.status }}</span>
+                </div>
+                <div class="upload-meta">
+                  <span>{{ upload.created_at[:19]|replace('T', ' ') }} UTC</span>
+                  <span>{{ upload.size|filesizeformat }}</span>
+                  {% if upload.duration_ms is not none %}
+                    <span>{{ '%.0f'|format(upload.duration_ms) }} ms</span>
+                  {% endif %}
+                </div>
+                <code class="path-line">{{ upload.stored_path }}</code>
+                {% if upload.error %}
+                  <details class="upload-error">
+                    <summary>Processing detail</summary>
+                    <p>{{ upload.error }}</p>
+                  </details>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <span class="empty-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="7" y="11" width="34" height="26" rx="6" stroke="currentColor" stroke-width="2.4"/>
+              <circle cx="17" cy="20" r="3.2" fill="currentColor"/>
+              <path d="M12 32l8-8 6 6 4.5-4.5L39 34" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3>No frames yet</h3>
+          <p>Upload your first image and it will appear here with its preview and processing details.</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var input = document.getElementById("image-input");
+    var label = document.getElementById("selected-file");
+    if (!input || !label) return;
+    input.addEventListener("change", function () {
+      label.textContent = input.files && input.files.length
+        ? "Selected: " + input.files[0].name
+        : "No file selected yet";
+    });
+  })();
+</script>
+{% endblock %}

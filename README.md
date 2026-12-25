@@ -91,7 +91,7 @@ This platform was built from the ground up to be **hostable on a cheap $5/mo VPS
 | **06** | **Business Logic** | `logic-01-coupon-stacking` | Python Flask | 🗓️ Planned |
 | **07** | **Information Disclosure** | `info-01-git-leak-heap` | Nginx + Python | 🗓️ Planned |
 | **08** | **Access Control (IDOR)** | `idor-01-horizontal-privesc` | Python FastAPI | 🗓️ Planned |
-| **09** | **File Upload** | `upload-01-polyglot-bypass` | PHP 8 + Apache | 🗓️ Planned |
+| **09** | **File Upload** | `upload-01-imagetragick2` | Python Flask + ImageMagick 6.9.11-60 + Ghostscript 9.55.0 | ✅ Complete |
 | **10** | **Race Conditions** | `race-01-reset-token-null` | Python Flask + Postgres + Worker | ✅ Complete |
 | | | `race-02-coupon-redemption` | Python Flask + Postgres + async promo worker | ✅ Complete |
 | **11** | **SSRF** | `ssrf-01-internal-admin-bypass` | Python Flask + Internal Admin | 🗓️ Planned |
@@ -117,6 +117,11 @@ vuln-labs/
 │   │       ├── app/        # Flask backend with MODE switch
 │   │       ├── cache/      # Nginx proxy with caching rules
 │   │       └── bot/        # Lightweight victim crawler
+│   ├── 09-file-upload/
+│   │   └── upload-01-imagetragick2/
+│   │       ├── README.md   # SVG read, EPSI policy-bypass write, /tmp session poisoning
+│   │       ├── exploit.py  # Automated read/write/escalate verifier
+│   │       └── app/        # Flask + ImageMagick + Ghostscript Frameflow app
 │   ├── 10-race-conditions/
 │   │   ├── race-01-reset-token-null/
 │   │   │   ├── README.md   # NULL-token password-reset race walkthrough

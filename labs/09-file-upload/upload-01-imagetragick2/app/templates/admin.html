@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Control room — {{ app_name }}{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+  <div class="admin-banner">
+    <div>
+      <span class="eyebrow">Studio control room</span>
+      <h1>Welcome, {{ current_user.name }}.</h1>
+      <p>The director console is unlocked for administrator sessions. Keep the studio flag and member activity private.</p>
+    </div>
+    <span class="admin-role-badge">Administrator</span>
+  </div>
+
+  <div class="admin-grid">
+    <article class="flag-card">
+      <span class="eyebrow eyebrow--light">Director credential</span>
+      <h2>Studio flag</h2>
+      <p>This value is shown to sessions carrying the administrator role.</p>
+      <div class="flag-box">
+        <code id="flag-value">{{ flag }}</code>
+        <button class="btn btn-light btn-sm" type="button" id="copy-flag" data-copy="{{ flag }}">Copy</button>
+      </div>
+    </article>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <span>Uploads in workspace</span>
+        <strong>{{ upload_count }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Runtime mode</span>
+        <strong>{{ mode }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-panels">
+    <article class="panel-card">
+      <div class="panel-card-head">
+        <h2>Session snapshot</h2>
+        <span class="pill pill--muted">server-side record</span>
+      </div>
+      <p class="panel-note">
+        Frameflow reads your identity and role from a small session file in
+        <code>/tmp/frameflow_sessions</code> and sends only the session id in the browser cookie.
+      </p>
+      <pre class="code-block">{{ session_data|tojson(indent=2) }}</pre>
+    </article>
+
+    <article class="panel-card">
+      <h2>Director checklist</h2>
+      <ul class="check-list check-list--roomy">
+        <li>Review the week's uploads before the Friday client call</li>
+        <li>Keep the studio flag out of shared review links</li>
+        <li>Ask members to sign out when using a shared browser</li>
+        <li>Report any unexpected preview behavior to the workspace owner</li>
+      </ul>
+      <a class="btn btn-outline btn-block" href="{{ url_for('studio') }}">Back to the studio</a>
+    </article>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var button = document.getElementById("copy-flag");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          button.textContent = "Copied";
+          setTimeout(function () { button.textContent = "Copy"; }, 1600);
+        });
+      }
+    });
+  })();
+</script>
+{% endblock %}

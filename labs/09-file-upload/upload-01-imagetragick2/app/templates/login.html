@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Sign in — {{ app_name }}{% endblock %}
+{% block body_class %}login-page{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">Member access</span>
+    <h1>Welcome back to the studio.</h1>
+    <p class="auth-lede">Sign in to upload frames and open your review previews.</p>
+
+    {% if error %}
+      <div class="alert alert--error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}" class="auth-form">
+      <input type="hidden" name="next" value="{{ next_url }}" />
+      <label class="field">
+        <span>Email address</span>
+        <input id="login-email" type="email" name="email" value="{{ email or demo_email }}" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" placeholder="Enter your studio password" required />
+      </label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Sign in to Frameflow</button>
+    </form>
+
+    <div class="auth-demo">
+      <div class="auth-demo-head">
+        <span>Demo studio member</span>
+        <button class="btn btn-quiet btn-xs" type="button" id="fill-demo">Use demo credentials</button>
+      </div>
+      <dl class="credential-list">
+        <div><dt>Email</dt><dd><code>{{ demo_email }}</code></dd></div>
+        <div><dt>Password</dt><dd><code>{{ demo_password }}</code></dd></div>
+      </dl>
+      <p class="auth-demo-note">The studio director account is managed separately and cannot sign in through this form.</p>
+    </div>
+  </div>
+
+  <aside class="auth-aside" aria-label="About the studio">
+    <div class="auth-aside-art" aria-hidden="true">
+      <span class="art-sun"></span>
+      <span class="art-hill art-hill--one"></span>
+      <span class="art-hill art-hill--two"></span>
+    </div>
+    <span class="eyebrow eyebrow--light">Frameflow Studio</span>
+    <h2>A quieter place for the work between the shoot and the final cut.</h2>
+    <p>Originals stay together, previews stay consistent, and every member sees only the frames that belong to them.</p>
+  </aside>
+</section>
+
+<script>
+  (function () {
+    var button = document.getElementById("fill-demo");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      document.getElementById("login-email").value = {{ demo_email|tojson }};
+      document.getElementById("login-password").value = {{ demo_password|tojson }};
+      document.getElementById("login-password").focus();
+    });
+  })();
+</script>
+{% endblock %}

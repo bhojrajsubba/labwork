@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policymap [
+  <!ELEMENT policymap (policy)+>
+  <!ELEMENT policy EMPTY>
+  <!ATTLIST policy xmlns CDATA #FIXED '' domain NMTOKEN #REQUIRED
+    name NMTOKEN #IMPLIED pattern CDATA #IMPLIED rights NMTOKEN #IMPLIED
+    stealth NMTOKEN #IMPLIED value CDATA #IMPLIED>
+]>
+<!--
+  Frameflow strict allowlist policy for MODE=secure.
+
+  ImageMagick applies policy rules in order. Start from a deny-all baseline for
+  delegates, filters, coders, and modules, then re-enable only the small raster
+  set Frameflow needs to read uploads and write PNG previews.
+
+  Why an allowlist instead of Ubuntu's blocklist?
+  Ubuntu's default policy.xml blocks PS, EPS, PDF, and XPS by name, but misses
+  Ghostscript-backed aliases such as EPSI, EPSF, and EPI. Any blocklist that
+  forgets an alias leaves the Ghostscript delegate reachable. Here every coder
+  and module that is not explicitly named - including SVG, TEXT, LABEL, MSL,
+  MVG, PS, EPS, EPSI, EPSF, EPI, PDF, XPS, and URL - is denied, and all
+  delegates (including Ghostscript) are denied outright.
+-->
+<policymap>
+  <!-- No external delegates: this alone disables Ghostscript (gs) invocation. -->
+  <policy domain="delegate" rights="none" pattern="*" />
+
+  <!-- No image-processing filters / expression coders. -->
+  <policy domain="filter" rights="none" pattern="*" />
+
+  <!-- Deny every coder, then allow only the raster formats the app accepts. -->
+  <policy domain="coder" rights="none" pattern="*" />
+  <policy domain="coder" rights="read|write" pattern="{JPEG,PNG,GIF,WEBP}" />
+
+  <!-- Mirror the coder allowlist at the module loader level. -->
+  <policy domain="module" rights="none" pattern="*" />
+  <policy domain="module" rights="read|write" pattern="{JPEG,PNG,GIF,WEBP}" />
+
+  <!-- Keep ImageMagick's @file indirection disabled (same as Ubuntu default). -->
+  <policy domain="path" rights="none" pattern="@*" />
+
+  <!-- Tight resource limits for untrusted uploads. -->
+  <policy domain="resource" name="memory" value="256MiB" />
+  <policy domain="resource" name="map" value="512MiB" />
+  <policy domain="resource" name="disk" value="256MiB" />
+  <policy domain="resource" name="area" value="64MP" />
+  <policy domain="resource" name="width" value="8KP" />
+  <policy domain="resource" name="height" value="8KP" />
+  <policy domain="resource" name="time" value="30" />
+</policymap>

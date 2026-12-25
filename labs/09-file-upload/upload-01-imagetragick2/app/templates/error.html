@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — {{ app_name }}{% endblock %}
+{% block body_class %}error-page{% endblock %}
+
+{% block content %}
+<section class="error-wrap">
+  <div class="error-card">
+    <span class="error-code">{{ code }}</span>
+    <span class="eyebrow">Frameflow Studio</span>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <div class="error-actions">
+      {% if current_user %}
+        <a class="btn btn-primary" href="{{ url_for('studio') }}">Back to your studio</a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Sign in</a>
+      {% endif %}
+      <a class="btn btn-outline" href="{{ url_for('landing') }}">Frameflow home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

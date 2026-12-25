@@ -637,6 +637,33 @@ services:
       - race02-net
     restart: unless-stopped
 
+  # ==========================================
+  # Lab 09: File Upload - ImageTragick2 (upload-01)
+  # Profile: upload-01
+  # ==========================================
+  upload01-app:
+    build:
+      context: .
+      dockerfile: labs/09-file-upload/upload-01-imagetragick2/app/Dockerfile
+    profiles: ["upload-01"]
+    ports:
+      - "${HOST_BIND_IP}:${PORT}:5000"
+    env_file:
+      - .env
+    environment:
+      - MODE=${MODE}
+      - SECRET_KEY=${SECRET_KEY}
+      - SERVICE_NAME=upload01-app
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_BODY_LIMIT=${LOG_BODY_LIMIT:-65536}
+    # Tiny ephemeral workspace: uploads, previews, and file-backed sessions all
+    # live under /tmp so the container never needs a named volume.
+    tmpfs:
+      - /tmp:size=${UPLOAD01_TMPFS_SIZE:-128m},mode=1777,noexec,nosuid,nodev
+    networks:
+      - upload01-net
+    restart: unless-stopped
+
 networks:
   wcd01-net:
     driver: bridge
@@ -665,6 +692,8 @@ networks:
   race01-net:
     driver: bridge
   race02-net:
+    driver: bridge
+  upload01-net:
     driver: bridge
 
 volumes:
